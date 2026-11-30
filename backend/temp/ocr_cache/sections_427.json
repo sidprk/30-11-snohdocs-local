@@ -1,0 +1,301 @@
+[
+  {
+    "id": "sec-1",
+    "title": "1. Problem Overview",
+    "page": 1,
+    "startPage": 1,
+    "endPage": 1,
+    "pages": [
+      1
+    ],
+    "pageCount": 1,
+    "level": 1,
+    "source": "docx_heading"
+  },
+  {
+    "id": "sec-2",
+    "title": "What the score means",
+    "page": 2,
+    "startPage": 2,
+    "endPage": 2,
+    "pages": [
+      2
+    ],
+    "pageCount": 1,
+    "level": 2,
+    "source": "docx_heading"
+  },
+  {
+    "id": "sec-3",
+    "title": "Why OnlyOffice fails",
+    "page": 3,
+    "startPage": 3,
+    "endPage": 3,
+    "pages": [
+      3
+    ],
+    "pageCount": 1,
+    "level": 2,
+    "source": "docx_heading"
+  },
+  {
+    "id": "sec-4",
+    "title": "2. Request Breakdown",
+    "page": 4,
+    "startPage": 4,
+    "endPage": 4,
+    "pages": [
+      4
+    ],
+    "pageCount": 1,
+    "level": 1,
+    "source": "docx_heading"
+  },
+  {
+    "id": "sec-5",
+    "title": "Important fields",
+    "page": 5,
+    "startPage": 5,
+    "endPage": 5,
+    "pages": [
+      5
+    ],
+    "pageCount": 1,
+    "level": 2,
+    "source": "docx_heading"
+  },
+  {
+    "id": "sec-6",
+    "title": "parentOrigin check",
+    "page": 6,
+    "startPage": 6,
+    "endPage": 6,
+    "pages": [
+      6
+    ],
+    "pageCount": 1,
+    "level": 2,
+    "source": "docx_heading"
+  },
+  {
+    "id": "sec-7",
+    "title": "3. Find the Real Triggering Rule",
+    "page": 7,
+    "startPage": 7,
+    "endPage": 7,
+    "pages": [
+      7
+    ],
+    "pageCount": 1,
+    "level": 1,
+    "source": "docx_heading"
+  },
+  {
+    "id": "sec-8",
+    "title": "Why this matters",
+    "page": 8,
+    "startPage": 8,
+    "endPage": 8,
+    "pages": [
+      8
+    ],
+    "pageCount": 1,
+    "level": 2,
+    "source": "docx_heading"
+  },
+  {
+    "id": "sec-9",
+    "title": "Expected flow",
+    "page": 9,
+    "startPage": 9,
+    "endPage": 9,
+    "pages": [
+      9
+    ],
+    "pageCount": 1,
+    "level": 2,
+    "source": "docx_heading"
+  },
+  {
+    "id": "sec-10",
+    "title": "4. Recommended Nginx Fixes",
+    "page": 10,
+    "startPage": 10,
+    "endPage": 10,
+    "pages": [
+      10
+    ],
+    "pageCount": 1,
+    "level": 1,
+    "source": "docx_heading"
+  },
+  {
+    "id": "sec-11",
+    "title": "Option A — Dedicated OnlyOffice host",
+    "page": 11,
+    "startPage": 11,
+    "endPage": 11,
+    "pages": [
+      11
+    ],
+    "pageCount": 1,
+    "level": 2,
+    "source": "docx_heading"
+  },
+  {
+    "id": "sec-12",
+    "title": "Validate and reload",
+    "page": 12,
+    "startPage": 12,
+    "endPage": 12,
+    "pages": [
+      12
+    ],
+    "pageCount": 1,
+    "level": 2,
+    "source": "docx_heading"
+  },
+  {
+    "id": "sec-13",
+    "title": "Option B — Narrow exclusion",
+    "page": 13,
+    "startPage": 13,
+    "endPage": 13,
+    "pages": [
+      13
+    ],
+    "pageCount": 1,
+    "level": 2,
+    "source": "docx_heading"
+  },
+  {
+    "id": "sec-14",
+    "title": "5. Production Configuration Checks",
+    "page": 14,
+    "startPage": 14,
+    "endPage": 14,
+    "pages": [
+      14
+    ],
+    "pageCount": 1,
+    "level": 1,
+    "source": "docx_heading"
+  },
+  {
+    "id": "sec-15",
+    "title": "Frontend origin",
+    "page": 15,
+    "startPage": 15,
+    "endPage": 15,
+    "pages": [
+      15
+    ],
+    "pageCount": 1,
+    "level": 2,
+    "source": "docx_heading"
+  },
+  {
+    "id": "sec-16",
+    "title": "Reverse proxy headers",
+    "page": 16,
+    "startPage": 16,
+    "endPage": 16,
+    "pages": [
+      16
+    ],
+    "pageCount": 1,
+    "level": 2,
+    "source": "docx_heading"
+  },
+  {
+    "id": "sec-17",
+    "title": "Callback connectivity",
+    "page": 17,
+    "startPage": 17,
+    "endPage": 17,
+    "pages": [
+      17
+    ],
+    "pageCount": 1,
+    "level": 2,
+    "source": "docx_heading"
+  },
+  {
+    "id": "sec-18",
+    "title": "HTTPS, DNS and firewall",
+    "page": 18,
+    "startPage": 18,
+    "endPage": 18,
+    "pages": [
+      18
+    ],
+    "pageCount": 1,
+    "level": 2,
+    "source": "docx_heading"
+  },
+  {
+    "id": "sec-19",
+    "title": "6. Step-by-Step Troubleshooting Procedure",
+    "page": 19,
+    "startPage": 19,
+    "endPage": 19,
+    "pages": [
+      19
+    ],
+    "pageCount": 1,
+    "level": 1,
+    "source": "docx_heading"
+  },
+  {
+    "id": "sec-20",
+    "title": "Useful commands",
+    "page": 20,
+    "startPage": 20,
+    "endPage": 20,
+    "pages": [
+      20
+    ],
+    "pageCount": 1,
+    "level": 2,
+    "source": "docx_heading"
+  },
+  {
+    "id": "sec-21",
+    "title": "Browser verification",
+    "page": 21,
+    "startPage": 21,
+    "endPage": 21,
+    "pages": [
+      21
+    ],
+    "pageCount": 1,
+    "level": 2,
+    "source": "docx_heading"
+  },
+  {
+    "id": "sec-22",
+    "title": "7. Final Checklist &amp; Conclusion",
+    "page": 22,
+    "startPage": 22,
+    "endPage": 22,
+    "pages": [
+      22
+    ],
+    "pageCount": 1,
+    "level": 1,
+    "source": "docx_heading"
+  },
+  {
+    "id": "sec-23",
+    "title": "Conclusion",
+    "page": 23,
+    "startPage": 23,
+    "endPage": 23,
+    "pages": [
+      23
+    ],
+    "pageCount": 1,
+    "level": 1,
+    "source": "docx_heading"
+  }
+]

@@ -1,0 +1,49 @@
+[
+  {
+    "id": "sec-1",
+    "title": "Cover & Title Page",
+    "page": 1,
+    "startPage": 1,
+    "endPage": 5,
+    "pages": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "pageCount": 5,
+    "level": 1,
+    "source": "synthetic"
+  },
+  {
+    "id": "sec-2",
+    "title": "1. Architectural Shift",
+    "page": 6,
+    "startPage": 6,
+    "endPage": 9,
+    "pages": [
+      6,
+      7,
+      8,
+      9
+    ],
+    "pageCount": 4,
+    "level": 1,
+    "source": "ocr"
+  },
+  {
+    "id": "sec-3",
+    "title": "4. Impact Analysis & Key Risks",
+    "page": 10,
+    "startPage": 10,
+    "endPage": 11,
+    "pages": [
+      10,
+      11
+    ],
+    "pageCount": 2,
+    "level": 1,
+    "source": "ocr"
+  }
+]

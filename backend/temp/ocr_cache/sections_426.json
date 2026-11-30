@@ -1,0 +1,41 @@
+[
+  {
+    "id": "sec-1",
+    "title": "ModSecurity 403 Error — OnlyOffice",
+    "page": 1,
+    "startPage": 1,
+    "endPage": 1,
+    "pages": [
+      1
+    ],
+    "pageCount": 1,
+    "level": 1,
+    "source": "vector_text"
+  },
+  {
+    "id": "sec-2",
+    "title": "2. How to diagnose the real ModSecurity rule",
+    "page": 2,
+    "startPage": 2,
+    "endPage": 2,
+    "pages": [
+      2
+    ],
+    "pageCount": 1,
+    "level": 1,
+    "source": "vector_text"
+  },
+  {
+    "id": "sec-3",
+    "title": "4. More secure approach: exclude only the required OnlyOffice paths",
+    "page": 3,
+    "startPage": 3,
+    "endPage": 3,
+    "pages": [
+      3
+    ],
+    "pageCount": 1,
+    "level": 1,
+    "source": "vector_text"
+  }
+]

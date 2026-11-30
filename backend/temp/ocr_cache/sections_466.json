@@ -1,0 +1,106 @@
+[
+  {
+    "id": "sec-1",
+    "title": "TAX INVOICE",
+    "page": 1,
+    "startPage": 1,
+    "endPage": 1,
+    "pages": [
+      1
+    ],
+    "pageCount": 1,
+    "level": 1,
+    "source": "docx_bold"
+  },
+  {
+    "id": "sec-2",
+    "title": "Description of Goods / Services",
+    "page": 2,
+    "startPage": 2,
+    "endPage": 2,
+    "pages": [
+      2
+    ],
+    "pageCount": 1,
+    "level": 1,
+    "source": "docx_bold"
+  },
+  {
+    "id": "sec-3",
+    "title": "HSN",
+    "page": 3,
+    "startPage": 3,
+    "endPage": 3,
+    "pages": [
+      3
+    ],
+    "pageCount": 1,
+    "level": 1,
+    "source": "docx_bold"
+  },
+  {
+    "id": "sec-4",
+    "title": "Qty",
+    "page": 4,
+    "startPage": 4,
+    "endPage": 4,
+    "pages": [
+      4
+    ],
+    "pageCount": 1,
+    "level": 1,
+    "source": "docx_bold"
+  },
+  {
+    "id": "sec-5",
+    "title": "Rate (INR)",
+    "page": 5,
+    "startPage": 5,
+    "endPage": 5,
+    "pages": [
+      5
+    ],
+    "pageCount": 1,
+    "level": 1,
+    "source": "docx_bold"
+  },
+  {
+    "id": "sec-6",
+    "title": "Amount (INR)",
+    "page": 6,
+    "startPage": 6,
+    "endPage": 6,
+    "pages": [
+      6
+    ],
+    "pageCount": 1,
+    "level": 1,
+    "source": "docx_bold"
+  },
+  {
+    "id": "sec-7",
+    "title": "GRAND TOTAL",
+    "page": 7,
+    "startPage": 7,
+    "endPage": 7,
+    "pages": [
+      7
+    ],
+    "pageCount": 1,
+    "level": 1,
+    "source": "docx_bold"
+  },
+  {
+    "id": "sec-8",
+    "title": "INR 85,83,320.00",
+    "page": 8,
+    "startPage": 8,
+    "endPage": 8,
+    "pages": [
+      8
+    ],
+    "pageCount": 1,
+    "level": 1,
+    "source": "docx_bold"
+  }
+]

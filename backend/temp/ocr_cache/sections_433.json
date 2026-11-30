@@ -1,0 +1,28 @@
+[
+  {
+    "id": "sec-1",
+    "title": "8 3 34 * 3 =",
+    "page": 1,
+    "startPage": 1,
+    "endPage": 1,
+    "pages": [
+      1
+    ],
+    "pageCount": 1,
+    "level": 1,
+    "source": "ocr"
+  },
+  {
+    "id": "sec-2",
+    "title": "CH PEEEE WS 4 i499",
+    "page": 2,
+    "startPage": 2,
+    "endPage": 2,
+    "pages": [
+      2
+    ],
+    "pageCount": 1,
+    "level": 1,
+    "source": "ocr"
+  }
+]

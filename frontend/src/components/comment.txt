@@ -1,0 +1,271 @@
+   <div style={{
+          width: '260px',
+          minWidth: '260px',
+          backgroundColor: '#fff',
+          padding: '24px 20px',
+          display: 'flex',
+          flexDirection: 'column',
+          gap: '20px',
+          height: '80%', // Ya 100% height jo aapke design pe suit kare
+          overflowY: 'auto',
+          borderRadius: '20px',
+        }}>
+          <h3 style={{ fontSize: '18px', fontWeight: '600', color: '#202124', margin: 0, paddingBottom: '10px', borderBottom: '1px solid #eaeaea' }}>
+            Filters
+          </h3>
+
+          {/* 1. File Type Dropdown */}
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
+            <label style={{ fontSize: '13px', fontWeight: '600', color: '#5f6368', textTransform: 'uppercase', letterSpacing: '0.5px' }}>
+              File Type
+            </label>
+            <select
+              // Agar selected type is list mein nahi hai (jaise user ne upar tab se "pdf" select kiya), toh isko visually "All" dikhao
+              value={dbFileTypes.includes(selectedDocType) ? selectedDocType : "All"}
+              onChange={(e) => setSelectedDocType(e.target.value)}
+              style={{
+                width: '100%',
+                padding: '10px 12px',
+                borderRadius: '8px',
+                border: '1px solid #dadce0',
+                fontSize: '14px',
+                color: '#202124',
+                outline: 'none',
+                backgroundColor: '#f8f9fa',
+                cursor: 'pointer'
+              }}
+            >
+              <option value="All">All Types</option>
+              {dbFileTypes.map((type, idx) => (
+                <option key={idx} value={type}>
+                  {type.charAt(0).toUpperCase() + type.slice(1).replace(/_/g, " ")}
+                </option>
+              ))}
+            </select>
+          </div>
+
+          {/* 2. Deep Search Bar (RAG) */}
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '8px', marginTop: '10px' }}>
+            <label style={{ fontSize: '13px', fontWeight: '600', color: '#5f6368', textTransform: 'uppercase', letterSpacing: '0.5px' }}>
+              Deep Search
+            </label>
+            <div style={{ display: 'flex', gap: '6px' }}>
+              <input
+                type="text"
+                value={ragSearchQuery}
+                onChange={(e) => setRagSearchQuery(e.target.value)}
+                onKeyDown={(e) => e.key === 'Enter' && handleLocalRagSearch()}
+                placeholder="Search content..."
+                style={{
+                  flex: 1,
+                  padding: '10px 12px',
+                  borderRadius: '8px',
+                  border: '1px solid #dadce0',
+                  fontSize: '14px',
+                  outline: 'none',
+                  backgroundColor: '#f8f9fa'
+                }}
+              />
+              <button
+                onClick={handleLocalRagSearch}
+                disabled={isRagSearching}
+                style={{
+                  padding: '0 12px',
+                  backgroundColor: '#1967d2',
+                  color: 'white',
+                  border: 'none',
+                  borderRadius: '8px',
+                  cursor: isRagSearching ? 'not-allowed' : 'pointer',
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center'
+                }}
+              >
+                {isRagSearching ? (
+                  <div className="spinner" style={{ width: '16px', height: '16px', borderWidth: '2px' }}></div>
+                ) : (
+                  <FiSearch size={16} />
+                )}
+              </button>
+            </div>
+            
+            {/* Clear Button for Deep Search */}
+            {ragSearchResults !== null && (
+              <button 
+                onClick={handleClearRagSearch} 
+                style={{ 
+                  fontSize: '13px', 
+                  color: '#d93025', 
+                  background: 'none', 
+                  border: 'none', 
+                  cursor: 'pointer', 
+                  textAlign: 'left', 
+                  padding: '4px 0',
+                  fontWeight: '500',
+                  marginTop: '4px'
+                }}
+              >
+                Clear Deep Search Results
+              </button>
+            )}
+          </div>
+
+          {/* 🆕 3. DYNAMIC METADATA FILTERS */}
+          {dynamicMetadataFields && dynamicMetadataFields.length > 0 && (
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '12px', marginTop: '10px', paddingTop: '10px', borderTop: '1px solid #eaeaea' }}>
+              <label style={{ fontSize: '13px', fontWeight: '600', color: '#1967d2', textTransform: 'uppercase', letterSpacing: '0.5px' }}>
+                Document Properties
+              </label>
+              
+              {dynamicMetadataFields.map(field => (
+                <div key={field.key} style={{ display: 'flex', flexDirection: 'column', gap: '4px' }}>
+                  <span style={{ fontSize: '12px', color: '#5f6368', textTransform: 'capitalize' }}>
+                    {field.label}
+                  </span>
+                  
+                  {/* TEXT SEARCH BAR */}
+                  {field.type === 'text' && (
+                    <input
+                      type="text"
+                      placeholder={`Search by ${field.label}...`}
+                      value={dynamicFilters[field.key]?.value || ""}
+                      onChange={(e) => setDynamicFilters(prev => ({
+                        ...prev, 
+                        [field.key]: { type: 'text', value: e.target.value }
+                      }))}
+                      style={{ padding: '8px 10px', borderRadius: '8px', border: '1px solid #dadce0', fontSize: '13px', backgroundColor: '#f8f9fa', outline: 'none' }}
+                    />
+                  )}
+
+                  {/* YEAR INPUT */}
+                  {field.type === 'year' && (
+                    <input
+                      type="number"
+                      placeholder="Enter Year (e.g. 2024)"
+                      value={dynamicFilters[field.key]?.value || ""}
+                      onChange={(e) => setDynamicFilters(prev => ({
+                        ...prev, 
+                        [field.key]: { type: 'year', value: e.target.value }
+                      }))}
+                      style={{ padding: '8px 10px', borderRadius: '8px', border: '1px solid #dadce0', fontSize: '13px', backgroundColor: '#f8f9fa', outline: 'none' }}
+                    />
+                  )}
+
+                  {/* DATE RANGE */}
+                  {field.type === 'date' && (
+                    <div style={{ display: 'flex', gap: '6px' }}>
+                      <input
+                        type="date"
+                        title="From Date"
+                        value={dynamicFilters[field.key]?.from || ""}
+                        onChange={(e) => setDynamicFilters(prev => ({
+                          ...prev,
+                          [field.key]: { ...prev[field.key], type: 'date', from: e.target.value }
+                        }))}
+                        style={{ flex: 1, padding: '6px 8px', borderRadius: '6px', border: '1px solid #dadce0', fontSize: '12px', backgroundColor: '#f8f9fa', width: '100%', outline: 'none' }}
+                      />
+                      <input
+                        type="date"
+                        title="To Date"
+                        value={dynamicFilters[field.key]?.to || ""}
+                        onChange={(e) => setDynamicFilters(prev => ({
+                          ...prev,
+                          [field.key]: { ...prev[field.key], type: 'date', to: e.target.value }
+                        }))}
+                        style={{ flex: 1, padding: '6px 8px', borderRadius: '6px', border: '1px solid #dadce0', fontSize: '12px', backgroundColor: '#f8f9fa', width: '100%', outline: 'none' }}
+                      />
+                    </div>
+                  )}
+                </div>
+              ))}
+              
+              {/* Clear button for dynamic properties */}
+              {Object.keys(dynamicFilters).some(k => dynamicFilters[k]?.value || dynamicFilters[k]?.from || dynamicFilters[k]?.to) && (
+                <button
+                  onClick={() => setDynamicFilters({})}
+                  style={{ fontSize: '12px', color: '#d93025', background: 'none', border: 'none', cursor: 'pointer', textAlign: 'left', padding: '4px 0', fontWeight: '500' }}
+                >
+                  Clear Property Filters
+                </button>
+              )}
+            </div>
+          )}
+
+          {/* 4. Global Date Range Filter (Metadata) */}
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '8px', marginTop: '10px' }}>
+            <label style={{ fontSize: '13px', fontWeight: '600', color: '#5f6368', textTransform: 'uppercase', letterSpacing: '0.5px' }}>
+              Global Date Filter
+            </label>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
+              
+              <div style={{ display: 'flex', flexDirection: 'column', gap: '4px' }}>
+                <span style={{ fontSize: '12px', color: '#5f6368' }}>From Date</span>
+                <input
+                  type="date"
+                  value={fromDate}
+                  onChange={(e) => setFromDate(e.target.value)}
+                  style={{ padding: '8px 12px', borderRadius: '8px', border: '1px solid #dadce0', fontSize: '14px', outline: 'none', backgroundColor: '#f8f9fa' }}
+                />
+              </div>
+
+              <div style={{ display: 'flex', flexDirection: 'column', gap: '4px' }}>
+                <span style={{ fontSize: '12px', color: '#5f6368' }}>To Date</span>
+                <input
+                  type="date"
+                  value={toDate}
+                  onChange={(e) => setToDate(e.target.value)}
+                  style={{ padding: '8px 12px', borderRadius: '8px', border: '1px solid #dadce0', fontSize: '14px', outline: 'none', backgroundColor: '#f8f9fa' }}
+                />
+              </div>              
+            </div>
+          </div>
+
+          {/* 👇 Action Buttons (Apply/Clear) Shifted to Bottom 👇 */}
+          <div style={{ display: 'flex', gap: '8px', marginTop: 'auto', paddingTop: '20px' }}>
+            <button
+              onClick={() => {
+                setAppliedFromDate(fromDate);
+                setAppliedToDate(toDate);
+                // Note: Dynamic filters update automatically onChange, so Apply here is mostly for global date.
+              }}
+              style={{
+                flex: 1,
+                padding: '10px',
+                backgroundColor: '#1967d2',
+                color: 'white',
+                border: 'none',
+                borderRadius: '8px',
+                cursor: 'pointer',
+                fontSize: '13px',
+                fontWeight: '600'
+              }}
+            >
+              Apply
+            </button>
+            <button
+              onClick={() => {
+                // Clear everything
+                setFromDate("");
+                setToDate("");
+                setAppliedFromDate("");
+                setAppliedToDate("");
+                setDynamicFilters({});
+              }}
+              style={{
+                flex: 1,
+                padding: '10px',
+                backgroundColor: '#f1f3f4',
+                color: '#5f6368',
+                border: '1px solid #dadce0',
+                borderRadius: '8px',
+                cursor: 'pointer',
+                fontSize: '13px',
+                fontWeight: '600'
+              }}
+            >
+              Clear
+            </button>
+          </div>
+          {/* 👆 End of Action Buttons 👆 */}
+
+        </div>

@@ -1,0 +1,364 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    font-family: 'Inter', sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    background-color: #f8fafc;
+    color: #1e293b;
+  }
+}
+
+/* Hide scrollbar utility */
+.no-scrollbar::-webkit-scrollbar {
+  display: none !important;
+}
+.no-scrollbar {
+  -ms-overflow-style: none !important;
+  scrollbar-width: none !important;
+}
+
+
+
+.Toastify__toast-container {
+  z-index: 99999 !important;
+}
+
+.Toastify__toast-container--bottom-center {
+  bottom: 28px !important;
+  left: 50% !important;
+  transform: translateX(-50%) !important;
+  width: auto !important;
+  min-width: 320px !important;
+  max-width: 90vw !important;
+  padding: 0 !important;
+}
+
+.custom-toast {
+  background: #525252 !important;
+  background-color: #525252 !important;
+  border: none !important;
+  color: #ffffff !important;
+  border-radius: 4px !important;
+  padding: 10px 16px !important;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.4) !important;
+  min-height: 44px !important;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Inter', sans-serif !important;
+  margin-bottom: 8px !important;
+  display: flex !important;
+  align-items: center !important;
+}
+
+/* Accent borders removed for clean solid pill design */
+.Toastify__toast--success.custom-toast,
+.Toastify__toast--error.custom-toast,
+.Toastify__toast--info.custom-toast,
+.Toastify__toast--warning.custom-toast {
+  border-left: none !important;
+}
+
+.Toastify__toast-body {
+  margin: 0 !important;
+  padding: 0 !important;
+  font-size: 13.5px !important;
+  font-weight: 400 !important;
+  color: #ffffff !important;
+  line-height: 1.4 !important;
+  display: flex !important;
+  align-items: center !important;
+  letter-spacing: 0.15px !important;
+}
+
+.Toastify__toast-icon {
+  width: 20px !important;
+  height: 20px !important;
+  margin-right: 12px !important;
+  flex-shrink: 0 !important;
+}
+
+/* Icon colors matching screenshot style */
+.Toastify__toast--success .Toastify__toast-icon svg {
+  fill: #82b440 !important;
+}
+
+.Toastify__toast--error .Toastify__toast-icon svg {
+  fill: #ef4444 !important;
+}
+
+.Toastify__toast--warning .Toastify__toast-icon svg {
+  fill: #f59e0b !important;
+}
+
+.Toastify__toast--info .Toastify__toast-icon svg {
+  fill: #3b82f6 !important;
+}
+
+.Toastify__close-button {
+  align-self: center !important;
+  color: #ffffff !important;
+  opacity: 0.7 !important;
+  margin-left: 14px !important;
+  padding: 0 !important;
+  background: transparent !important;
+  border: none !important;
+  cursor: pointer !important;
+  transition: opacity 0.2s ease !important;
+}
+
+.Toastify__close-button:hover {
+  opacity: 1 !important;
+  color: #ffffff !important;
+}
+
+.Toastify__close-button > svg {
+  width: 14px !important;
+  height: 14px !important;
+  fill: currentColor !important;
+}
+
+/* Progress bar styling if ever visible */
+.custom-progress {
+  background: #82b440 !important;
+  height: 3px !important;
+  position: absolute !important;
+  bottom: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  transform-origin: left !important;
+}
+
+.Toastify__toast--success .custom-progress {
+  background: #82b440 !important;
+}
+
+.Toastify__toast--error .custom-progress {
+  background: #ef4444 !important;
+}
+
+.Toastify__toast--info .custom-progress {
+  background: #3b82f6 !important;
+}
+
+.Toastify__toast--warning .custom-progress {
+  background: #f59e0b !important;
+}
+
+/* Custom Approval Toast UI (Larger, readable, amber accent, distinct from dark pill toasts) */
+.Toastify__toast.approval-custom-toast {
+  background: #ffffff !important;
+  background-color: #ffffff !important;
+  color: #1e293b !important;
+  border-radius: 14px !important;
+  border: 1px solid #fde68a !important;
+  border-left: 5px solid #f59e0b !important;
+  padding: 14px 18px !important;
+  box-shadow: 0 12px 32px -4px rgba(15, 23, 42, 0.18), 0 4px 16px -2px rgba(245, 158, 11, 0.18) !important;
+  min-height: 72px !important;
+  min-width: 440px !important;
+  max-width: 580px !important;
+  margin-bottom: 12px !important;
+  display: flex !important;
+  align-items: flex-start !important;
+  position: relative !important;
+  overflow: hidden !important;
+}
+
+.Toastify__toast.approval-custom-toast .Toastify__toast-body,
+.approval-custom-toast-body {
+  margin: 0 !important;
+  padding: 0 !important;
+  color: #1e293b !important;
+  width: 100% !important;
+  display: block !important;
+}
+
+.Toastify__toast.approval-custom-toast .Toastify__close-button {
+  color: #94a3b8 !important;
+  opacity: 0.8 !important;
+  margin-top: 2px !important;
+  margin-left: 12px !important;
+}
+
+.Toastify__toast.approval-custom-toast .Toastify__close-button:hover {
+  color: #1e293b !important;
+  opacity: 1 !important;
+}
+
+.Toastify__toast.approval-custom-toast .Toastify__toast-icon {
+  display: none !important;
+}
+
+.approval-custom-toast-progress,
+.Toastify__toast.approval-custom-toast .Toastify__progress-bar {
+  background: linear-gradient(90deg, #f59e0b, #d97706) !important;
+  height: 3.5px !important;
+  bottom: 0 !important;
+}
+
+/* Popover fade + slide animation */
+@keyframes fadeSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Toast progress animation */
+@keyframes progressLeftToRight {
+  0% {
+    transform: scaleX(1);
+  }
+
+  100% {
+    transform: scaleX(0);
+  }
+}
+
+/* Upload notification slide up animation */
+@keyframes uploadNotificationSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px) scale(0.95);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Anti-Screenshot Protection Rules */
+.anti-screenshot-blur {
+  filter: blur(40px) !important;
+  -webkit-filter: blur(40px) !important;
+  transition: none !important;
+  user-select: none !important;
+}
+
+.anti-screenshot-no-select {
+  user-select: none !important;
+  -webkit-user-select: none !important;
+  -ms-user-select: none !important;
+}
+
+@media print {
+  body {
+    display: none !important;
+  }
+}
+
+/* Hide SNOHAI Assistant widget and chat window when document viewer is open */
+body.document-viewer-open .snohai-assistant-widget,
+body.document-viewer-open .snohai-assistant-chat {
+  display: none !important;
+}
+
+/* AI Streaming Typewriter and Glow Animations */
+@keyframes aiCursorPulse {
+  0%, 100% {
+    opacity: 1;
+    transform: scaleY(1);
+  }
+  50% {
+    opacity: 0;
+    transform: scaleY(0.8);
+  }
+}
+
+.ai-typing-cursor,
+.copilot-cursor {
+  display: inline-block;
+  width: 7px;
+  height: 15.5px;
+  margin-left: 3px;
+  background: linear-gradient(180deg, #2563eb, #8b5cf6);
+  vertical-align: -2px;
+  animation: aiCursorPulse 0.75s ease-in-out infinite;
+  border-radius: 1.5px;
+  box-shadow: 0 0 8px rgba(37, 99, 235, 0.55);
+}
+
+@keyframes aiShimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.ai-shimmer,
+.copilot-shimmer {
+  background: linear-gradient(
+    90deg,
+    rgba(37, 99, 235, 0.08) 0%,
+    rgba(139, 92, 246, 0.22) 35%,
+    rgba(59, 130, 246, 0.28) 50%,
+    rgba(139, 92, 246, 0.22) 65%,
+    rgba(37, 99, 235, 0.08) 100%
+  );
+  background-size: 200% 100%;
+  animation: aiShimmer 2.2s infinite linear;
+}
+
+@keyframes aiPulseGlow {
+  0%, 100% {
+    box-shadow: 0 0 16px rgba(37, 99, 235, 0.15), 0 0 32px rgba(139, 92, 246, 0.1);
+  }
+  50% {
+    box-shadow: 0 0 26px rgba(37, 99, 235, 0.32), 0 0 48px rgba(139, 92, 246, 0.22);
+  }
+}
+
+.ai-glow,
+.copilot-glow {
+  animation: aiPulseGlow 3s ease-in-out infinite;
+}
+
+@keyframes aiCardReveal {
+  0% {
+    opacity: 0;
+    transform: translateY(12px) scale(0.97);
+  }
+  60% {
+    opacity: 0.9;
+    transform: translateY(-1px) scale(1.005);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.ai-card-reveal,
+.copilot-card-reveal {
+  opacity: 0;
+  animation: aiCardReveal 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* ========================================================
+   Disable App Sidebar & DocumentNavSidebar when ShareModal is open
+   (Keep visible behind modal backdrop, but make non-clickable / disabled)
+   ======================================================== */
+body.share-modal-open #main-app-sidebar,
+body.share-modal-open [data-sidebar="main-sidebar"],
+body.share-modal-open #document-nav-sidebar,
+body.share-modal-open [data-sidebar="document-nav-sidebar"],
+body.share-modal-open .doc-nav-sidebar {
+  pointer-events: none !important;
+  opacity: 0.5 !important;
+  user-select: none !important;
+  cursor: not-allowed !important;
+  filter: grayscale(0.2);
+  transition: opacity 0.2s ease, filter 0.2s ease;
+}

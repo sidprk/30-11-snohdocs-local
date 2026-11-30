@@ -1,0 +1,18 @@
+{
+    "short_name": "Snohdocs",
+    "name": "Snohbricks-Snohdocs",
+    "icons": [
+        {
+            "src": "/icon.png",
+            "sizes": "192x192",
+            "type": "image/png"
+        }
+    ],
+    "start_url": "/",
+    "display": "browser",
+    "display_override": [
+        "browser"
+    ],
+    "theme_color": "#000000",
+    "background_color": "#ffffff"
+}

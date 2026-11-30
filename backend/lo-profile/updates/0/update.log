@@ -1,0 +1,29 @@
+2026-01-10 02:57:40-0800: sUsingService=false
+2026-01-10 02:57:40-0800: sUpdateSilently=false
+2026-01-10 02:57:40-0800: gUseSecureOutputPath=false
+2026-01-10 02:57:40-0800: useService=true
+2026-01-10 02:57:40-0800: gIsElevated=false
+2026-01-10 02:57:40-0800: Writing status to file: applying
+2026-01-10 02:57:40-0800: PATCH DIRECTORY C:\Users\docs4\Desktop\9_1_2026\SnohDocs\Snohbrick\backend\lo-profile\updates\0
+2026-01-10 02:57:40-0800: INSTALLATION DIRECTORY C:\Program Files\LibreOffice
+2026-01-10 02:57:40-0800: WORKING DIRECTORY C:\Program Files\LibreOffice
+2026-01-10 02:57:40-0800: Checking whether elevation is needed
+2026-01-10 02:57:40-0800: Failed to open update lock file: 5
+2026-01-10 02:57:40-0800: Can't open lock file - seems like we need elevation
+2026-01-10 02:57:40-0800: After checking IsProgramFilesPath, useService=true
+2026-01-10 02:57:40-0800: After checking IsLocalFile, useService=true
+2026-01-10 02:57:40-0800: Writing status to file: failed: 58
+
+2026-01-10 02:57:40-0800: Launched service successfully
+2026-01-10 02:57:42-0800: Service stop detected.
+2026-01-10 02:57:42-0800: CompareSecureUpdateStatus failed: 6
+ matches failed
+2026-01-10 02:57:42-0800: Not showing a UAC prompt.
+2026-01-10 02:57:42-0800: useService=true
+2026-01-10 02:57:42-0800: noServiceFallback=false
+2026-01-10 02:57:42-0800: updateLockFileHandle==INVALID_HANDLE_VALUE
+2026-01-10 02:57:42-0800: forceServiceFallback=false
+2026-01-10 02:57:42-0800: CompareSecureUpdateStatus failed: 6
+ does not match succeeded
+2026-01-10 02:57:42-0800: Not running LaunchWinPostProcess because update status is not'succeeded'.
+2026-01-10 02:57:42-0800: Update complete

@@ -1,0 +1,41 @@
+[
+  {
+    "id": "sec-1",
+    "title": "DMS Testing Presentation",
+    "page": 1,
+    "startPage": 1,
+    "endPage": 1,
+    "pages": [
+      1
+    ],
+    "pageCount": 1,
+    "level": 1,
+    "source": "pptx_slide"
+  },
+  {
+    "id": "sec-2",
+    "title": "Document Management System",
+    "page": 2,
+    "startPage": 2,
+    "endPage": 2,
+    "pages": [
+      2
+    ],
+    "pageCount": 1,
+    "level": 1,
+    "source": "pptx_slide"
+  },
+  {
+    "id": "sec-3",
+    "title": "Sample Test Data",
+    "page": 3,
+    "startPage": 3,
+    "endPage": 3,
+    "pages": [
+      3
+    ],
+    "pageCount": 1,
+    "level": 1,
+    "source": "pptx_slide"
+  }
+]

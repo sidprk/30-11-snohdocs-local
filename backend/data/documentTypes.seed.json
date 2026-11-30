@@ -1,0 +1,820 @@
+{
+  "version": "1.0",
+  "catalog": "default_document_types",
+  "country": "IN",
+  "document_types": [
+    {
+      "type_key": "aadhaar_card",
+      "document_type": "Aadhaar Card",
+      "category": "government",
+      "description": "Unique Identification Authority of India (UIDAI) Identity Card",
+      "fields": [
+        {"field_key":"full_name","field_label":"Full Name","field_type":"text","is_sensitive":false,"is_masked":false,"is_required":true,"aliases":["Name","Holder Name","Resident Name"]},
+        {"field_key":"aadhaar_number","field_label":"Aadhaar Number","field_type":"id_number","is_sensitive":true,"is_masked":false,"is_required":true,"aliases":["UID","Aadhaar No","UIDAI No"]},
+        {"field_key":"date_of_birth","field_label":"Date of Birth","field_type":"date","is_sensitive":true,"is_masked":false,"is_required":false,"aliases":["DOB","Birth Date"]},
+        {"field_key":"gender","field_label":"Gender","field_type":"text","is_sensitive":false,"is_masked":false,"is_required":false,"aliases":["Sex"]},
+        {"field_key":"address","field_label":"Address","field_type":"address","is_sensitive":true,"is_masked":false,"is_required":false,"aliases":["Residential Address","Permanent Address"]},
+        {"field_key":"phone_number","field_label":"Phone Number","field_type":"phone","is_sensitive":true,"is_masked":false,"is_required":false,"aliases":["Mobile Number","Contact Number"]},
+        {"field_key":"father_name","field_label":"Father / Guardian Name","field_type":"text","is_sensitive":false,"is_masked":false,"is_required":false,"aliases":["Care Of","C/O","Father's Name"]},
+        {"field_key":"pincode","field_label":"PIN Code","field_type":"number","is_sensitive":false,"is_masked":false,"is_required":false,"aliases":["Postal Code","Zip Code"]},
+        {"field_key":"issue_date","field_label":"Issue Date","field_type":"date","is_sensitive":false,"is_masked":false,"is_required":false,"aliases":["Date of Issue"]}
+      ]
+    },
+    {
+      "type_key": "pan_card",
+      "document_type": "PAN Card",
+      "category": "government",
+      "description": "Permanent Account Number Card issued by Income Tax Department",
+      "fields": [
+        {"field_key":"full_name","field_label":"Full Name","field_type":"text","is_sensitive":false,"is_masked":false,"is_required":true,"aliases":["Name","Cardholder Name"]},
+        {"field_key":"pan_number","field_label":"PAN Number","field_type":"id_number","is_sensitive":true,"is_masked":false,"is_required":true,"aliases":["Permanent Account Number","PAN No"]},
+        {"field_key":"father_name","field_label":"Father Name","field_type":"text","is_sensitive":false,"is_masked":false,"is_required":false,"aliases":["Father's Name"]},
+        {"field_key":"date_of_birth","field_label":"Date of Birth","field_type":"date","is_sensitive":true,"is_masked":false,"is_required":false,"aliases":["DOB","Birth Date"]},
+        {"field_key":"issue_date","field_label":"Issue Date","field_type":"date","is_sensitive":false,"is_masked":false,"is_required":false,"aliases":["Date of Issue"]}
+      ]
+    },
+    {
+      "type_key": "passport",
+      "document_type": "Passport",
+      "category": "government",
+      "description": "Official government travel and identity document",
+      "fields": [
+        {"field_key":"full_name","field_label":"Full Name","field_type":"text","is_sensitive":false,"is_masked":false,"is_required":true,"aliases":["Surname","Given Name","Name"]},
+        {"field_key":"passport_number","field_label":"Passport Number","field_type":"id_number","is_sensitive":true,"is_masked":false,"is_required":true,"aliases":["Passport No","Travel Document Number"]},
+        {"field_key":"nationality","field_label":"Nationality","field_type":"text","is_sensitive":false,"is_masked":false,"is_required":false,"aliases":["Country","Citizenship"]},
+        {"field_key":"date_of_birth","field_label":"Date of Birth","field_type":"date","is_sensitive":true,"is_masked":false,"is_required":false,"aliases":["DOB"]},
+        {"field_key":"place_of_birth","field_label":"Place of Birth","field_type":"text","is_sensitive":false,"is_masked":false,"is_required":false,"aliases":["Birth Place"]},
+        {"field_key":"gender","field_label":"Gender","field_type":"text","is_sensitive":false,"is_masked":false,"is_required":false,"aliases":["Sex"]},
+        {"field_key":"issue_date","field_label":"Issue Date","field_type":"date","is_sensitive":false,"is_masked":false,"is_required":false,"aliases":["Date of Issue"]},
+        {"field_key":"expiry_date","field_label":"Expiry Date","field_type":"date","is_sensitive":false,"is_masked":false,"is_required":false,"aliases":["Date of Expiry","Valid Until"]},
+        {"field_key":"address","field_label":"Address","field_type":"address","is_sensitive":true,"is_masked":false,"is_required":false,"aliases":["Residential Address"]}
+      ]
+    },
+    {
+      "type_key": "driving_license",
+      "document_type": "Driving Licence",
+      "category": "government",
+      "description": "Official driving authorization document",
+      "fields": [
+        {"field_key":"full_name","field_label":"Full Name","field_type":"text","is_sensitive":false,"is_masked":false,"is_required":true,"aliases":["Name","Licensee Name"]},
+        {"field_key":"license_number","field_label":"Licence Number","field_type":"id_number","is_sensitive":true,"is_masked":false,"is_required":true,"aliases":["DL Number","Driving Licence No","DL No"]},
+        {"field_key":"date_of_birth","field_label":"Date of Birth","field_type":"date","is_sensitive":true,"is_masked":false,"is_required":false,"aliases":["DOB"]},
+        {"field_key":"address","field_label":"Address","field_type":"address","is_sensitive":true,"is_masked":false,"is_required":false,"aliases":["Permanent Address"]},
+        {"field_key":"issue_date","field_label":"Issue Date","field_type":"date","is_sensitive":false,"is_masked":false,"is_required":false,"aliases":["Date of Issue"]},
+        {"field_key":"validity_date","field_label":"Validity Date","field_type":"date","is_sensitive":false,"is_masked":false,"is_required":false,"aliases":["Valid Till","Expiry Date"]},
+        {"field_key":"vehicle_class","field_label":"Vehicle Class","field_type":"text","is_sensitive":false,"is_masked":false,"is_required":false,"aliases":["Class of Vehicle","COV"]}
+      ]
+    },
+    {
+      "type_key": "voter_id",
+      "document_type": "Voter ID",
+      "category": "government",
+      "description": "Election Commission of India Identity Card",
+      "fields": [
+        {"field_key":"full_name","field_label":"Full Name","field_type":"text","is_sensitive":false,"is_masked":false,"is_required":true,"aliases":["Elector Name","Name"]},
+        {"field_key":"voter_id_number","field_label":"Voter ID Number","field_type":"id_number","is_sensitive":true,"is_masked":false,"is_required":true,"aliases":["EPIC Number","EPIC No","Voter ID No"]},
+        {"field_key":"date_of_birth","field_label":"Date of Birth","field_type":"date","is_sensitive":true,"is_masked":false,"is_required":false,"aliases":["DOB","Age"]},
+        {"field_key":"relative_name","field_label":"Relative Name","field_type":"text","is_sensitive":false,"is_masked":false,"is_required":false,"aliases":["Father Name","Husband Name","Guardian Name"]},
+        {"field_key":"address","field_label":"Address","field_type":"address","is_sensitive":true,"is_masked":false,"is_required":false,"aliases":["Residential Address"]}
+      ]
+    },
+    {
+      "type_key": "ration_card",
+      "document_type": "Ration Card",
+      "category": "government",
+      "description": "Public Distribution System Ration Card",
+      "fields": [
+        {"field_key":"head_of_family","field_label":"Head of Family","field_type":"text","is_sensitive":false,"is_masked":false,"is_required":true,"aliases":["Cardholder Name","Family Head"]},
+        {"field_key":"ration_card_number","field_label":"Ration Card Number","field_type":"id_number","is_sensitive":true,"is_masked":false,"is_required":true,"aliases":["Card Number","Ration Card No"]},
+        {"field_key":"card_type","field_label":"Card Type","field_type":"text","is_sensitive":false,"is_masked":false,"is_required":false,"aliases":["Scheme","Category"]},
+        {"field_key":"fps_number","field_label":"Fair Price Shop Number","field_type":"text","is_sensitive":false,"is_masked":false,"is_required":false,"aliases":["FPS Code","Dealer Name"]},
+        {"field_key":"family_member_count","field_label":"Family Member Count","field_type":"number","is_sensitive":false,"is_masked":false,"is_required":false,"aliases":["Total Members"]},
+        {"field_key":"address","field_label":"Address","field_type":"address","is_sensitive":true,"is_masked":false,"is_required":false,"aliases":["Residential Address"]}
+      ]
+    },
+    {
+      "type_key": "birth_certificate",
+      "document_type": "Birth Certificate",
+      "category": "government",
+      "description": "Official vital record documenting the birth of a child",
+      "fields": [
+        {"field_key":"child_name","field_label":"Child Name","field_type":"text","is_sensitive":false,"is_masked":false,"is_required":true,"aliases":["Name of Child"]},
+        {"field_key":"registration_number","field_label":"Registration Number","field_type":"id_number","is_sensitive":true,"is_masked":false,"is_required":true,"aliases":["Reg No","Certificate Number"]},
+        {"field_key":"date_of_birth","field_label":"Date of Birth","field_type":"date","is_sensitive":true,"is_masked":false,"is_required":true,"aliases":["DOB","Birth Date"]},
+        {"field_key":"place_of_birth","field_label":"Place of Birth","field_type":"text","is_sensitive":false,"is_masked":false,"is_required":false,"aliases":["Hospital Name","Birth Place"]},
+        {"field_key":"father_name","field_label":"Father Name","field_type":"text","is_sensitive":false,"is_masked":false,"is_required":false,"aliases":["Name of Father"]},
+        {"field_key":"mother_name","field_label":"Mother Name","field_type":"text","is_sensitive":false,"is_masked":false,"is_required":false,"aliases":["Name of Mother"]}
+      ]
+    },
+    {
+      "type_key": "death_certificate",
+      "document_type": "Death Certificate",
+      "category": "government",
+      "description": "Official vital record documenting death",
+      "fields": [
+        {"field_key":"deceased_name","field_label":"Deceased Name","field_type":"text","is_sensitive":false,"is_masked":false,"is_required":true,"aliases":["Name of Deceased"]},
+        {"field_key":"registration_number","field_label":"Registration Number","field_type":"id_number","is_sensitive":true,"is_masked":false,"is_required":true,"aliases":["Certificate Number","Reg No"]},
+        {"field_key":"date_of_death","field_label":"Date of Death","field_type":"date","is_sensitive":false,"is_masked":false,"is_required":true,"aliases":["Death Date"]},
+        {"field_key":"place_of_death","field_label":"Place of Death","field_type":"text","is_sensitive":false,"is_masked":false,"is_required":false,"aliases":["Hospital","Location"]},
+        {"field_key":"cause_of_death","field_label":"Cause of Death","field_type":"text","is_sensitive":true,"is_masked":false,"is_required":false,"aliases":["Cause"]}
+      ]
+    },
+    {
+      "type_key": "caste_certificate",
+      "document_type": "Caste Certificate",
+      "category": "government",
+      "description": "Proof of caste/community certificate",
+      "fields": [
+        {"field_key":"applicant_name","field_label":"Applicant Name","field_type":"text","is_sensitive":false,"is_masked":false,"is_required":true,"aliases":["Name","Beneficiary Name"]},
+        {"field_key":"certificate_number","field_label":"Certificate Number","field_type":"id_number","is_sensitive":true,"is_masked":false,"is_required":true,"aliases":["Application No","Cert No"]},
+        {"field_key":"caste_category","field_label":"Caste Category","field_type":"text","is_sensitive":false,"is_masked":false,"is_required":true,"aliases":["Category","Sub-caste","Community"]},
+        {"field_key":"issuing_authority","field_label":"Issuing Authority","field_type":"text","is_sensitive":false,"is_masked":false,"is_required":false,"aliases":["Tehsildar","SDM"]},
+        {"field_key":"issue_date","field_label":"Issue Date","field_type":"date","is_sensitive":false,"is_masked":false,"is_required":false,"aliases":["Date of Issue"]}
+      ]
+    },
+    {
+      "type_key": "domicile_certificate",
+      "document_type": "Domicile Certificate",
+      "category": "government",
+      "description": "Permanent residence certificate issued by state government",
+      "fields": [
+        {"field_key":"applicant_name","field_label":"Applicant Name","field_type":"text","is_sensitive":false,"is_masked":false,"is_required":true,"aliases":["Name"]},
+        {"field_key":"certificate_number","field_label":"Certificate Number","field_type":"id_number","is_sensitive":true,"is_masked":false,"is_required":true,"aliases":["Domicile No","Cert No"]},
+        {"field_key":"residence_state","field_label":"State / UT","field_type":"text","is_sensitive":false,"is_masked":false,"is_required":true,"aliases":["State","Province"]},
+        {"field_key":"address","field_label":"Address","field_type":"address","is_sensitive":true,"is_masked":false,"is_required":false,"aliases":["Permanent Residence"]},
+        {"field_key":"issue_date","field_label":"Issue Date","field_type":"date","is_sensitive":false,"is_masked":false,"is_required":false,"aliases":["Date of Issue"]}
+      ]
+    },
+    {
+      "type_key": "invoice",
+      "document_type": "Invoice",
+      "category": "financial",
+      "description": "Commercial invoice, bill or vendor tax receipt",
+      "fields": [
+        {"field_key":"invoice_number","field_label":"Invoice Number","field_type":"text","is_sensitive":false,"is_masked":false,"is_required":true,"aliases":["Invoice No","Bill Number","Bill No"]},
+        {"field_key":"invoice_date","field_label":"Invoice Date","field_type":"date","is_sensitive":false,"is_masked":false,"is_required":true,"aliases":["Bill Date","Date"]},
+        {"field_key":"due_date","field_label":"Due Date","field_type":"date","is_sensitive":false,"is_masked":false,"is_required":false,"aliases":["Payment Due Date"]},
+        {"field_key":"vendor_name","field_label":"Vendor Name","field_type":"text","is_sensitive":false,"is_masked":false,"is_required":false,"aliases":["Supplier Name","Seller Name"]},
+        {"field_key":"customer_name","field_label":"Customer Name","field_type":"text","is_sensitive":false,"is_masked":false,"is_required":false,"aliases":["Buyer Name","Bill To"]},
+        {"field_key":"vendor_gstin","field_label":"Vendor GSTIN","field_type":"id_number","is_sensitive":true,"is_masked":false,"is_required":false,"aliases":["GSTIN","GST Number"]},
+        {"field_key":"customer_gstin","field_label":"Customer GSTIN","field_type":"id_number","is_sensitive":true,"is_masked":false,"is_required":false,"aliases":["Buyer GSTIN"]},
+        {"field_key":"subtotal","field_label":"Subtotal","field_type":"currency","is_sensitive":false,"is_masked":false,"is_required":false,"aliases":["Taxable Amount","Net Amount"]},
+        {"field_key":"tax_amount","field_label":"Tax Amount","field_type":"currency","is_sensitive":false,"is_masked":false,"is_required":false,"aliases":["GST Amount","Total Tax"]},
+        {"field_key":"total_amount","field_label":"Total Amount","field_type":"currency","is_sensitive":true,"is_masked":false,"is_required":true,"aliases":["Grand Total","Invoice Total","Net Payable"]},
+        {"field_key":"currency","field_label":"Currency","field_type":"text","is_sensitive":false,"is_masked":false,"is_required":false,"aliases":["Currency Code"]},
+        {"field_key":"payment_terms","field_label":"Payment Terms","field_type":"text","is_sensitive":false,"is_masked":false,"is_required":false,"aliases":["Terms of Payment"]},
+        {"field_key":"bank_account_number","field_label":"Bank Account Number","field_type":"id_number","is_sensitive":true,"is_masked":false,"is_required":false,"aliases":["Account Number","Beneficiary Account"]},
+        {"field_key":"ifsc_code","field_label":"IFSC Code","field_type":"text","is_sensitive":false,"is_masked":false,"is_required":false,"aliases":["IFSC"]}
+      ]
+    },
+    {
+      "type_key": "purchase_order",
+      "document_type": "Purchase Order",
+      "category": "business",
+      "description": "Commercial procurement order placed with vendor",
+      "fields": [
+        {"field_key":"po_number","field_label":"PO Number","field_type":"text","is_sensitive":false,"is_masked":false,"is_required":true,"aliases":["Purchase Order Number"]},
+        {"field_key":"po_date","field_label":"PO Date","field_type":"date","is_sensitive":false,"is_masked":false,"is_required":false,"aliases":["Order Date"]},
+        {"field_key":"buyer_name","field_label":"Buyer Name","field_type":"text","is_sensitive":false,"is_masked":false,"is_required":false,"aliases":["Purchaser"]},
+        {"field_key":"supplier_name","field_label":"Supplier Name","field_type":"text","is_sensitive":false,"is_masked":false,"is_required":false,"aliases":["Vendor Name"]},
+        {"field_key":"delivery_date","field_label":"Delivery Date","field_type":"date","is_sensitive":false,"is_masked":false,"is_required":false,"aliases":["Expected Delivery"]},
+        {"field_key":"total_amount","field_label":"Total Amount","field_type":"currency","is_sensitive":true,"is_masked":false,"is_required":false,"aliases":["PO Value","Order Value"]},
+        {"field_key":"gstin","field_label":"GSTIN","field_type":"id_number","is_sensitive":true,"is_masked":false,"is_required":false,"aliases":["GST Number"]},
+        {"field_key":"delivery_address","field_label":"Delivery Address","field_type":"address","is_sensitive":true,"is_masked":false,"is_required":false,"aliases":["Ship To Address"]}
+      ]
+    },
+    {
+      "type_key": "receipt",
+      "document_type": "Payment Receipt",
+      "category": "financial",
+      "description": "Proof of monetary transaction or payment receipt",
+      "fields": [
+        {"field_key":"receipt_number","field_label":"Receipt Number","field_type":"text","is_sensitive":false,"is_masked":false,"is_required":false,"aliases":["Receipt No"]},
+        {"field_key":"receipt_date","field_label":"Receipt Date","field_type":"date","is_sensitive":false,"is_masked":false,"is_required":false,"aliases":["Payment Date"]},
+        {"field_key":"payer_name","field_label":"Payer Name","field_type":"text","is_sensitive":false,"is_masked":false,"is_required":false,"aliases":["Received From"]},
+        {"field_key":"payee_name","field_label":"Payee Name","field_type":"text","is_sensitive":false,"is_masked":false,"is_required":false,"aliases":["Received By"]},
+        {"field_key":"amount","field_label":"Amount","field_type":"currency","is_sensitive":true,"is_masked":false,"is_required":true,"aliases":["Paid Amount"]},
+        {"field_key":"payment_mode","field_label":"Payment Mode","field_type":"text","is_sensitive":false,"is_masked":false,"is_required":false,"aliases":["Mode of Payment"]},
+        {"field_key":"transaction_id","field_label":"Transaction ID","field_type":"id_number","is_sensitive":true,"is_masked":false,"is_required":false,"aliases":["UTR","Reference Number"]},
+        {"field_key":"reference_number","field_label":"Reference Number","field_type":"text","is_sensitive":true,"is_masked":false,"is_required":false,"aliases":["Payment Reference"]}
+      ]
+    },
+    {
+      "type_key": "bank_statement",
+      "document_type": "Bank Statement",
+      "category": "financial",
+      "description": "Bank account statement showing transaction history and balance",
+      "fields": [
+        {"field_key":"account_holder_name","field_label":"Account Holder Name","field_type":"text","is_sensitive":false,"is_masked":false,"is_required":false,"aliases":["Customer Name"]},
+        {"field_key":"bank_name","field_label":"Bank Name","field_type":"text","is_sensitive":false,"is_masked":false,"is_required":false,"aliases":["Financial Institution"]},
+        {"field_key":"account_number","field_label":"Account Number","field_type":"id_number","is_sensitive":true,"is_masked":false,"is_required":true,"aliases":["A/C Number","Account No"]},
+        {"field_key":"ifsc_code","field_label":"IFSC Code","field_type":"text","is_sensitive":false,"is_masked":false,"is_required":false,"aliases":["IFSC"]},
+        {"field_key":"branch_name","field_label":"Branch Name","field_type":"text","is_sensitive":false,"is_masked":false,"is_required":false,"aliases":["Bank Branch"]},
+        {"field_key":"statement_period_start","field_label":"Statement Start Date","field_type":"date","is_sensitive":false,"is_masked":false,"is_required":false,"aliases":["From Date"]},
+        {"field_key":"statement_period_end","field_label":"Statement End Date","field_type":"date","is_sensitive":false,"is_masked":false,"is_required":false,"aliases":["To Date"]},
+        {"field_key":"opening_balance","field_label":"Opening Balance","field_type":"currency","is_sensitive":true,"is_masked":false,"is_required":false,"aliases":["Opening Amount"]},
+        {"field_key":"closing_balance","field_label":"Closing Balance","field_type":"currency","is_sensitive":true,"is_masked":false,"is_required":false,"aliases":["Closing Amount"]},
+        {"field_key":"transaction_amount","field_label":"Transaction Amount","field_type":"currency","is_sensitive":true,"is_masked":false,"is_required":false,"aliases":["Debit","Credit","Amount"]}
+      ]
+    },
+    {
+      "type_key": "cheque",
+      "document_type": "Cheque",
+      "category": "financial",
+      "description": "Negotiable banking instrument instructing financial payment",
+      "fields": [
+        {"field_key":"cheque_number","field_label":"Cheque Number","field_type":"id_number","is_sensitive":true,"is_masked":false,"is_required":true,"aliases":["Cheque No"]},
+        {"field_key":"payee_name","field_label":"Payee Name","field_type":"text","is_sensitive":false,"is_masked":false,"is_required":true,"aliases":["Pay To"]},
+        {"field_key":"amount","field_label":"Amount","field_type":"currency","is_sensitive":true,"is_masked":false,"is_required":true,"aliases":["Amount in Figures"]},
+        {"field_key":"date","field_label":"Date","field_type":"date","is_sensitive":false,"is_masked":false,"is_required":true,"aliases":["Cheque Date"]},
+        {"field_key":"bank_name","field_label":"Bank Name","field_type":"text","is_sensitive":false,"is_masked":false,"is_required":false,"aliases":["Drawn On"]},
+        {"field_key":"account_number","field_label":"Account Number","field_type":"id_number","is_sensitive":true,"is_masked":false,"is_required":false,"aliases":["A/C No"]},
+        {"field_key":"micr_code","field_label":"MICR Code","field_type":"text","is_sensitive":true,"is_masked":false,"is_required":false,"aliases":["MICR"]}
+      ]
+    },
+    {
+      "type_key": "loan_statement",
+      "document_type": "Loan Statement",
+      "category": "financial",
+      "description": "Statement of loan account, EMI, and outstanding balance",
+      "fields": [
+        {"field_key":"borrower_name","field_label":"Borrower Name","field_type":"text","is_sensitive":false,"is_masked":false,"is_required":true,"aliases":["Customer Name"]},
+        {"field_key":"loan_account_number","field_label":"Loan Account Number","field_type":"id_number","is_sensitive":true,"is_masked":false,"is_required":true,"aliases":["Loan No","Account No"]},
+        {"field_key":"lender_name","field_label":"Lender Name","field_type":"text","is_sensitive":false,"is_masked":false,"is_required":false,"aliases":["Bank","Financial Institution"]},
+        {"field_key":"sanctioned_amount","field_label":"Sanctioned Amount","field_type":"currency","is_sensitive":true,"is_masked":false,"is_required":false,"aliases":["Loan Amount"]},
+        {"field_key":"outstanding_balance","field_label":"Outstanding Balance","field_type":"currency","is_sensitive":true,"is_masked":false,"is_required":false,"aliases":["Principal Outstanding"]},
+        {"field_key":"emi_amount","field_label":"EMI Amount","field_type":"currency","is_sensitive":true,"is_masked":false,"is_required":false,"aliases":["Monthly Installment"]}
+      ]
+    },
+    {
+      "type_key": "credit_card_statement",
+      "document_type": "Credit Card Statement",
+      "category": "financial",
+      "description": "Monthly credit card billing statement",
+      "fields": [
+        {"field_key":"cardholder_name","field_label":"Cardholder Name","field_type":"text","is_sensitive":false,"is_masked":false,"is_required":true,"aliases":["Customer Name"]},
+        {"field_key":"card_number","field_label":"Card Number","field_type":"id_number","is_sensitive":true,"is_masked":false,"is_required":true,"aliases":["Credit Card No","Account No"]},
+        {"field_key":"statement_date","field_label":"Statement Date","field_type":"date","is_sensitive":false,"is_masked":false,"is_required":false,"aliases":["Bill Date"]},
+        {"field_key":"payment_due_date","field_label":"Payment Due Date","field_type":"date","is_sensitive":false,"is_masked":false,"is_required":true,"aliases":["Due Date"]},
+        {"field_key":"total_amount_due","field_label":"Total Amount Due","field_type":"currency","is_sensitive":true,"is_masked":false,"is_required":true,"aliases":["Total Due"]},
+        {"field_key":"minimum_amount_due","field_label":"Minimum Amount Due","field_type":"currency","is_sensitive":true,"is_masked":false,"is_required":false,"aliases":["Min Due"]}
+      ]
+    },
+    {
+      "type_key": "tax_return",
+      "document_type": "Tax Return",
+      "category": "financial",
+      "description": "Income Tax Return (ITR) filing acknowledgment",
+      "fields": [
+        {"field_key":"taxpayer_name","field_label":"Taxpayer Name","field_type":"text","is_sensitive":false,"is_masked":false,"is_required":true,"aliases":["Assessee Name"]},
+        {"field_key":"pan_number","field_label":"PAN Number","field_type":"id_number","is_sensitive":true,"is_masked":false,"is_required":true,"aliases":["PAN"]},
+        {"field_key":"assessment_year","field_label":"Assessment Year","field_type":"text","is_sensitive":false,"is_masked":false,"is_required":true,"aliases":["AY"]},
+        {"field_key":"acknowledgment_number","field_label":"Acknowledgment Number","field_type":"id_number","is_sensitive":true,"is_masked":false,"is_required":true,"aliases":["Ack No","ITR-V No"]},
+        {"field_key":"gross_total_income","field_label":"Gross Total Income","field_type":"currency","is_sensitive":true,"is_masked":false,"is_required":false,"aliases":["Total Income"]},
+        {"field_key":"tax_payable","field_label":"Tax Payable","field_type":"currency","is_sensitive":true,"is_masked":false,"is_required":false,"aliases":["Net Tax"]}
+      ]
+    },
+    {
+      "type_key": "form_16",
+      "document_type": "Form 16",
+      "category": "financial",
+      "description": "Certificate of tax deducted at source on salary by employer",
+      "fields": [
+        {"field_key":"employee_name","field_label":"Employee Name","field_type":"text","is_sensitive":false,"is_masked":false,"is_required":true,"aliases":["Employee"]},
+        {"field_key":"employer_name","field_label":"Employer Name","field_type":"text","is_sensitive":false,"is_masked":false,"is_required":true,"aliases":["Company Name","Deductor"]},
+        {"field_key":"pan_employee","field_label":"Employee PAN","field_type":"id_number","is_sensitive":true,"is_masked":false,"is_required":true,"aliases":["PAN of Employee"]},
+        {"field_key":"tan_employer","field_label":"Employer TAN","field_type":"id_number","is_sensitive":true,"is_masked":false,"is_required":true,"aliases":["TAN of Deductor"]},
+        {"field_key":"assessment_year","field_label":"Assessment Year","field_type":"text","is_sensitive":false,"is_masked":false,"is_required":true,"aliases":["AY"]},
+        {"field_key":"gross_salary","field_label":"Gross Salary","field_type":"currency","is_sensitive":true,"is_masked":false,"is_required":false,"aliases":["Salary Paid"]},
+        {"field_key":"total_tax_deducted","field_label":"Total Tax Deducted","field_type":"currency","is_sensitive":true,"is_masked":false,"is_required":false,"aliases":["TDS Amount"]}
+      ]
+    },
+    {
+      "type_key": "utility_bill",
+      "document_type": "Utility Bill",
+      "category": "financial",
+      "description": "Electricity, water, gas, or broadband utility bill",
+      "fields": [
+        {"field_key":"consumer_name","field_label":"Consumer Name","field_type":"text","is_sensitive":false,"is_masked":false,"is_required":false,"aliases":["Customer Name"]},
+        {"field_key":"consumer_number","field_label":"Consumer Number","field_type":"id_number","is_sensitive":true,"is_masked":false,"is_required":false,"aliases":["Consumer ID","Account ID","CA Number"]},
+        {"field_key":"provider_name","field_label":"Provider Name","field_type":"text","is_sensitive":false,"is_masked":false,"is_required":false,"aliases":["Utility Company","Supplier"]},
+        {"field_key":"billing_address","field_label":"Billing Address","field_type":"address","is_sensitive":true,"is_masked":false,"is_required":false,"aliases":["Service Address"]},
+        {"field_key":"bill_date","field_label":"Bill Date","field_type":"date","is_sensitive":false,"is_masked":false,"is_required":false,"aliases":["Issue Date"]},
+        {"field_key":"due_date","field_label":"Due Date","field_type":"date","is_sensitive":false,"is_masked":false,"is_required":false,"aliases":["Payment Due"]},
+        {"field_key":"bill_amount","field_label":"Bill Amount","field_type":"currency","is_sensitive":true,"is_masked":false,"is_required":false,"aliases":["Total Payable","Amount"]},
+        {"field_key":"meter_number","field_label":"Meter Number","field_type":"id_number","is_sensitive":true,"is_masked":false,"is_required":false,"aliases":["Meter ID"]}
+      ]
+    },
+    {
+      "type_key": "salary_slip",
+      "document_type": "Salary Slip",
+      "category": "hr",
+      "description": "Monthly pay stub and earnings statement issued by employer",
+      "fields": [
+        {"field_key":"employee_name","field_label":"Employee Name","field_type":"text","is_sensitive":false,"is_masked":false,"is_required":true,"aliases":["Name","Staff Name"]},
+        {"field_key":"employee_id","field_label":"Employee ID","field_type":"id_number","is_sensitive":true,"is_masked":false,"is_required":false,"aliases":["Staff ID","Emp Code"]},
+        {"field_key":"designation","field_label":"Designation","field_type":"text","is_sensitive":false,"is_masked":false,"is_required":false,"aliases":["Job Title"]},
+        {"field_key":"department","field_label":"Department","field_type":"text","is_sensitive":false,"is_masked":false,"is_required":false,"aliases":["Division"]},
+        {"field_key":"pay_period","field_label":"Pay Period","field_type":"text","is_sensitive":false,"is_masked":false,"is_required":false,"aliases":["Salary Month","Month"]},
+        {"field_key":"basic_salary","field_label":"Basic Salary","field_type":"currency","is_sensitive":true,"is_masked":false,"is_required":false,"aliases":["Basic Pay"]},
+        {"field_key":"gross_salary","field_label":"Gross Salary","field_type":"currency","is_sensitive":true,"is_masked":false,"is_required":false,"aliases":["Gross Pay"]},
+        {"field_key":"deductions","field_label":"Deductions","field_type":"currency","is_sensitive":true,"is_masked":false,"is_required":false,"aliases":["Total Deductions"]},
+        {"field_key":"net_salary","field_label":"Net Salary","field_type":"currency","is_sensitive":true,"is_masked":false,"is_required":false,"aliases":["Take Home Salary","Net Pay"]},
+        {"field_key":"bank_account_number","field_label":"Bank Account Number","field_type":"id_number","is_sensitive":true,"is_masked":false,"is_required":false,"aliases":["A/C Number","Account No"]},
+        {"field_key":"pan_number","field_label":"PAN Number","field_type":"id_number","is_sensitive":true,"is_masked":false,"is_required":false,"aliases":["PAN"]}
+      ]
+    },
+    {
+      "type_key": "employment_contract",
+      "document_type": "Employment Contract",
+      "category": "hr",
+      "description": "Formal legal contract between employer and employee",
+      "fields": [
+        {"field_key":"employee_name","field_label":"Employee Name","field_type":"text","is_sensitive":false,"is_masked":false,"is_required":true,"aliases":["Employee"]},
+        {"field_key":"employer_name","field_label":"Employer Name","field_type":"text","is_sensitive":false,"is_masked":false,"is_required":false,"aliases":["Company Name","Employer"]},
+        {"field_key":"designation","field_label":"Designation","field_type":"text","is_sensitive":false,"is_masked":false,"is_required":false,"aliases":["Position","Role"]},
+        {"field_key":"joining_date","field_label":"Joining Date","field_type":"date","is_sensitive":false,"is_masked":false,"is_required":false,"aliases":["Start Date"]},
+        {"field_key":"contract_start_date","field_label":"Contract Start Date","field_type":"date","is_sensitive":false,"is_masked":false,"is_required":false,"aliases":["Effective Date"]},
+        {"field_key":"contract_end_date","field_label":"Contract End Date","field_type":"date","is_sensitive":false,"is_masked":false,"is_required":false,"aliases":["Expiry Date"]},
+        {"field_key":"salary","field_label":"Salary","field_type":"currency","is_sensitive":true,"is_masked":false,"is_required":false,"aliases":["Compensation","CTC"]},
+        {"field_key":"employee_address","field_label":"Employee Address","field_type":"address","is_sensitive":true,"is_masked":false,"is_required":false,"aliases":["Residential Address"]}
+      ]
+    },
+    {
+      "type_key": "offer_letter",
+      "document_type": "Offer Letter",
+      "category": "hr",
+      "description": "Job offer letter sent to selected candidate",
+      "fields": [
+        {"field_key":"candidate_name","field_label":"Candidate Name","field_type":"text","is_sensitive":false,"is_masked":false,"is_required":true,"aliases":["Applicant Name","Candidate"]},
+        {"field_key":"company_name","field_label":"Company Name","field_type":"text","is_sensitive":false,"is_masked":false,"is_required":false,"aliases":["Employer"]},
+        {"field_key":"designation","field_label":"Designation","field_type":"text","is_sensitive":false,"is_masked":false,"is_required":false,"aliases":["Job Title","Position"]},
+        {"field_key":"offered_salary","field_label":"Offered Salary","field_type":"currency","is_sensitive":true,"is_masked":false,"is_required":false,"aliases":["CTC","Compensation"]},
+        {"field_key":"joining_date","field_label":"Joining Date","field_type":"date","is_sensitive":false,"is_masked":false,"is_required":false,"aliases":["Date of Joining"]},
+        {"field_key":"offer_date","field_label":"Offer Date","field_type":"date","is_sensitive":false,"is_masked":false,"is_required":false,"aliases":["Date of Offer"]},
+        {"field_key":"candidate_email","field_label":"Candidate Email","field_type":"email","is_sensitive":true,"is_masked":false,"is_required":false,"aliases":["Email Address"]},
+        {"field_key":"candidate_phone","field_label":"Candidate Phone","field_type":"phone","is_sensitive":true,"is_masked":false,"is_required":false,"aliases":["Mobile Number"]}
+      ]
+    },
+    {
+      "type_key": "experience_letter",
+      "document_type": "Experience Letter",
+      "category": "hr",
+      "description": "Work experience certificate confirming tenure and conduct",
+      "fields": [
+        {"field_key":"employee_name","field_label":"Employee Name","field_type":"text","is_sensitive":false,"is_masked":false,"is_required":true,"aliases":["Staff Name"]},
+        {"field_key":"company_name","field_label":"Company Name","field_type":"text","is_sensitive":false,"is_masked":false,"is_required":true,"aliases":["Organization"]},
+        {"field_key":"designation","field_label":"Designation","field_type":"text","is_sensitive":false,"is_masked":false,"is_required":false,"aliases":["Last Held Designation"]},
+        {"field_key":"start_date","field_label":"Start Date","field_type":"date","is_sensitive":false,"is_masked":false,"is_required":true,"aliases":["Date of Joining"]},
+        {"field_key":"end_date","field_label":"End Date","field_type":"date","is_sensitive":false,"is_masked":false,"is_required":true,"aliases":["Date of Relieving"]},
+        {"field_key":"signatory_name","field_label":"Signatory Name","field_type":"text","is_sensitive":false,"is_masked":false,"is_required":false,"aliases":["HR Manager"]}
+      ]
+    },
+    {
+      "type_key": "relieving_letter",
+      "document_type": "Relieving Letter",
+      "category": "hr",
+      "description": "Formal release letter issued to an exiting employee",
+      "fields": [
+        {"field_key":"employee_name","field_label":"Employee Name","field_type":"text","is_sensitive":false,"is_masked":false,"is_required":true,"aliases":["Staff Name"]},
+        {"field_key":"employee_id","field_label":"Employee ID","field_type":"id_number","is_sensitive":true,"is_masked":false,"is_required":false,"aliases":["Staff ID"]},
+        {"field_key":"company_name","field_label":"Company Name","field_type":"text","is_sensitive":false,"is_masked":false,"is_required":true,"aliases":["Employer"]},
+        {"field_key":"resignation_date","field_label":"Resignation Date","field_type":"date","is_sensitive":false,"is_masked":false,"is_required":false,"aliases":["Date of Resignation"]},
+        {"field_key":"relieving_date","field_label":"Relieving Date","field_type":"date","is_sensitive":false,"is_masked":false,"is_required":true,"aliases":["Last Working Day"]},
+        {"field_key":"designation","field_label":"Designation","field_type":"text","is_sensitive":false,"is_masked":false,"is_required":false,"aliases":["Position"]}
+      ]
+    },
+    {
+      "type_key": "employee_id_card",
+      "document_type": "Employee ID Card",
+      "category": "hr",
+      "description": "Company corporate identification card",
+      "fields": [
+        {"field_key":"employee_name","field_label":"Employee Name","field_type":"text","is_sensitive":false,"is_masked":false,"is_required":true,"aliases":["Staff Name"]},
+        {"field_key":"employee_id","field_label":"Employee ID","field_type":"id_number","is_sensitive":true,"is_masked":false,"is_required":true,"aliases":["Staff ID","Emp No"]},
+        {"field_key":"company_name","field_label":"Company Name","field_type":"text","is_sensitive":false,"is_masked":false,"is_required":true,"aliases":["Employer"]},
+        {"field_key":"department","field_label":"Department","field_type":"text","is_sensitive":false,"is_masked":false,"is_required":false,"aliases":["Division"]},
+        {"field_key":"blood_group","field_label":"Blood Group","field_type":"text","is_sensitive":true,"is_masked":false,"is_required":false,"aliases":["Blood"]},
+        {"field_key":"emergency_contact","field_label":"Emergency Contact","field_type":"phone","is_sensitive":true,"is_masked":false,"is_required":false,"aliases":["Emergency Phone"]}
+      ]
+    },
+    {
+      "type_key": "attendance_report",
+      "document_type": "Attendance Report",
+      "category": "hr",
+      "description": "Periodic staff attendance and timesheet report",
+      "fields": [
+        {"field_key":"employee_name","field_label":"Employee Name","field_type":"text","is_sensitive":false,"is_masked":false,"is_required":true,"aliases":["Staff Name"]},
+        {"field_key":"employee_id","field_label":"Employee ID","field_type":"id_number","is_sensitive":true,"is_masked":false,"is_required":false,"aliases":["Emp ID"]},
+        {"field_key":"period","field_label":"Report Period","field_type":"text","is_sensitive":false,"is_masked":false,"is_required":false,"aliases":["Month","Range"]},
+        {"field_key":"total_days_worked","field_label":"Total Days Worked","field_type":"number","is_sensitive":false,"is_masked":false,"is_required":false,"aliases":["Present Days"]},
+        {"field_key":"leave_count","field_label":"Leaves Taken","field_type":"number","is_sensitive":false,"is_masked":false,"is_required":false,"aliases":["Absent Days"]}
+      ]
+    },
+    {
+      "type_key": "joining_letter",
+      "document_type": "Joining Letter",
+      "category": "hr",
+      "description": "Employee appointment and joining confirmation letter",
+      "fields": [
+        {"field_key":"employee_name","field_label":"Employee Name","field_type":"text","is_sensitive":false,"is_masked":false,"is_required":true,"aliases":["Candidate"]},
+        {"field_key":"joining_date","field_label":"Joining Date","field_type":"date","is_sensitive":false,"is_masked":false,"is_required":true,"aliases":["Start Date"]},
+        {"field_key":"designation","field_label":"Designation","field_type":"text","is_sensitive":false,"is_masked":false,"is_required":false,"aliases":["Role"]},
+        {"field_key":"reporting_manager","field_label":"Reporting Manager","field_type":"text","is_sensitive":false,"is_masked":false,"is_required":false,"aliases":["Supervisor"]}
+      ]
+    },
+    {
+      "type_key": "legal_agreement",
+      "document_type": "Legal Agreement",
+      "category": "legal",
+      "description": "General legal contract or commercial agreement",
+      "fields": [
+        {"field_key":"agreement_title","field_label":"Agreement Title","field_type":"text","is_sensitive":false,"is_masked":false,"is_required":false,"aliases":["Title"]},
+        {"field_key":"agreement_number","field_label":"Agreement Number","field_type":"text","is_sensitive":false,"is_masked":false,"is_required":false,"aliases":["Reference Number"]},
+        {"field_key":"party_one_name","field_label":"First Party Name","field_type":"text","is_sensitive":false,"is_masked":false,"is_required":false,"aliases":["Party A"]},
+        {"field_key":"party_two_name","field_label":"Second Party Name","field_type":"text","is_sensitive":false,"is_masked":false,"is_required":false,"aliases":["Party B"]},
+        {"field_key":"effective_date","field_label":"Effective Date","field_type":"date","is_sensitive":false,"is_masked":false,"is_required":false,"aliases":["Commencement Date"]},
+        {"field_key":"expiry_date","field_label":"Expiry Date","field_type":"date","is_sensitive":false,"is_masked":false,"is_required":false,"aliases":["Termination Date"]},
+        {"field_key":"agreement_value","field_label":"Agreement Value","field_type":"currency","is_sensitive":true,"is_masked":false,"is_required":false,"aliases":["Contract Value"]},
+        {"field_key":"signatory_name","field_label":"Signatory Name","field_type":"text","is_sensitive":false,"is_masked":false,"is_required":false,"aliases":["Authorized Signatory"]}
+      ]
+    },
+    {
+      "type_key": "nda",
+      "document_type": "Non Disclosure Agreement",
+      "category": "legal",
+      "description": "Non-Disclosure and Confidentiality Agreement",
+      "fields": [
+        {"field_key":"disclosing_party","field_label":"Disclosing Party","field_type":"text","is_sensitive":false,"is_masked":false,"is_required":false,"aliases":["Discloser"]},
+        {"field_key":"receiving_party","field_label":"Receiving Party","field_type":"text","is_sensitive":false,"is_masked":false,"is_required":false,"aliases":["Recipient"]},
+        {"field_key":"effective_date","field_label":"Effective Date","field_type":"date","is_sensitive":false,"is_masked":false,"is_required":false,"aliases":["Start Date"]},
+        {"field_key":"expiry_date","field_label":"Expiry Date","field_type":"date","is_sensitive":false,"is_masked":false,"is_required":false,"aliases":["End Date"]},
+        {"field_key":"confidentiality_period","field_label":"Confidentiality Period","field_type":"text","is_sensitive":false,"is_masked":false,"is_required":false,"aliases":["Duration"]},
+        {"field_key":"signatory_name","field_label":"Signatory Name","field_type":"text","is_sensitive":false,"is_masked":false,"is_required":false,"aliases":["Authorized Signatory"]}
+      ]
+    },
+    {
+      "type_key": "affidavit",
+      "document_type": "Affidavit",
+      "category": "legal",
+      "description": "Sworn statement in writing made under oath",
+      "fields": [
+        {"field_key":"deponent_name","field_label":"Deponent Name","field_type":"text","is_sensitive":false,"is_masked":false,"is_required":true,"aliases":["Affiant Name"]},
+        {"field_key":"notary_name","field_label":"Notary Name","field_type":"text","is_sensitive":false,"is_masked":false,"is_required":false,"aliases":["Attesting Officer"]},
+        {"field_key":"oath_date","field_label":"Oath Date","field_type":"date","is_sensitive":false,"is_masked":false,"is_required":true,"aliases":["Date"]},
+        {"field_key":"stamp_paper_value","field_label":"Stamp Paper Value","field_type":"currency","is_sensitive":false,"is_masked":false,"is_required":false,"aliases":["Stamp Amount"]}
+      ]
+    },
+    {
+      "type_key": "power_of_attorney",
+      "document_type": "Power of Attorney",
+      "category": "legal",
+      "description": "Legal instrument authorizing another to act on principal's behalf",
+      "fields": [
+        {"field_key":"principal_name","field_label":"Principal Name","field_type":"text","is_sensitive":false,"is_masked":false,"is_required":true,"aliases":["Grantor"]},
+        {"field_key":"attorney_name","field_label":"Attorney / Agent Name","field_type":"text","is_sensitive":false,"is_masked":false,"is_required":true,"aliases":["Grantee","Agent"]},
+        {"field_key":"execution_date","field_label":"Execution Date","field_type":"date","is_sensitive":false,"is_masked":false,"is_required":true,"aliases":["Date"]},
+        {"field_key":"registration_number","field_label":"Registration Number","field_type":"id_number","is_sensitive":true,"is_masked":false,"is_required":false,"aliases":["Sub-Registrar No"]}
+      ]
+    },
+    {
+      "type_key": "court_order",
+      "document_type": "Court Order",
+      "category": "legal",
+      "description": "Judicial ruling or court decree",
+      "fields": [
+        {"field_key":"court_name","field_label":"Court Name","field_type":"text","is_sensitive":false,"is_masked":false,"is_required":true,"aliases":["Tribunal","Judicial Forum"]},
+        {"field_key":"case_number","field_label":"Case Number","field_type":"text","is_sensitive":false,"is_masked":false,"is_required":true,"aliases":["Suit No","Petition No"]},
+        {"field_key":"petitioner","field_label":"Petitioner / Plaintiff","field_type":"text","is_sensitive":false,"is_masked":false,"is_required":false,"aliases":["First Party"]},
+        {"field_key":"respondent","field_label":"Respondent / Defendant","field_type":"text","is_sensitive":false,"is_masked":false,"is_required":false,"aliases":["Second Party"]},
+        {"field_key":"order_date","field_label":"Order Date","field_type":"date","is_sensitive":false,"is_masked":false,"is_required":true,"aliases":["Judgment Date"]}
+      ]
+    },
+    {
+      "type_key": "lease_agreement",
+      "document_type": "Lease Agreement",
+      "category": "legal",
+      "description": "Real estate rental or tenancy lease agreement",
+      "fields": [
+        {"field_key":"landlord_name","field_label":"Lessor / Landlord Name","field_type":"text","is_sensitive":false,"is_masked":false,"is_required":true,"aliases":["Owner"]},
+        {"field_key":"tenant_name","field_label":"Lessee / Tenant Name","field_type":"text","is_sensitive":false,"is_masked":false,"is_required":true,"aliases":["Tenant"]},
+        {"field_key":"property_address","field_label":"Property Address","field_type":"address","is_sensitive":true,"is_masked":false,"is_required":true,"aliases":["Premises"]},
+        {"field_key":"monthly_rent","field_label":"Monthly Rent","field_type":"currency","is_sensitive":true,"is_masked":false,"is_required":true,"aliases":["Rent Amount"]},
+        {"field_key":"security_deposit","field_label":"Security Deposit","field_type":"currency","is_sensitive":true,"is_masked":false,"is_required":false,"aliases":["Deposit"]},
+        {"field_key":"lease_start_date","field_label":"Lease Start Date","field_type":"date","is_sensitive":false,"is_masked":false,"is_required":true,"aliases":["Commencement Date"]},
+        {"field_key":"lease_end_date","field_label":"Lease End Date","field_type":"date","is_sensitive":false,"is_masked":false,"is_required":true,"aliases":["Expiry Date"]}
+      ]
+    },
+    {
+      "type_key": "property_deed",
+      "document_type": "Property Deed",
+      "category": "legal",
+      "description": "Sale deed, title deed or property transfer deed",
+      "fields": [
+        {"field_key":"property_owner_name","field_label":"Property Owner Name","field_type":"text","is_sensitive":false,"is_masked":false,"is_required":false,"aliases":["Owner Name","Seller Name","Vendor"]},
+        {"field_key":"buyer_name","field_label":"Buyer Name","field_type":"text","is_sensitive":false,"is_masked":false,"is_required":false,"aliases":["Purchaser Name"]},
+        {"field_key":"property_address","field_label":"Property Address","field_type":"address","is_sensitive":true,"is_masked":false,"is_required":false,"aliases":["Property Location"]},
+        {"field_key":"survey_number","field_label":"Survey Number","field_type":"id_number","is_sensitive":true,"is_masked":false,"is_required":false,"aliases":["Plot Number","Khasra Number"]},
+        {"field_key":"registration_number","field_label":"Registration Number","field_type":"id_number","is_sensitive":true,"is_masked":false,"is_required":false,"aliases":["Deed Number","Doc No"]},
+        {"field_key":"registration_date","field_label":"Registration Date","field_type":"date","is_sensitive":false,"is_masked":false,"is_required":false,"aliases":["Date of Registration"]},
+        {"field_key":"property_value","field_label":"Property Value","field_type":"currency","is_sensitive":true,"is_masked":false,"is_required":false,"aliases":["Sale Consideration"]},
+        {"field_key":"stamp_duty","field_label":"Stamp Duty","field_type":"currency","is_sensitive":false,"is_masked":false,"is_required":false,"aliases":["Stamp Duty Amount"]}
+      ]
+    },
+    {
+      "type_key": "gst_registration_certificate",
+      "document_type": "GST Registration Certificate",
+      "category": "business",
+      "description": "Goods and Services Tax Registration Certificate (Form REG-06)",
+      "fields": [
+        {"field_key":"gstin","field_label":"GSTIN","field_type":"id_number","is_sensitive":true,"is_masked":false,"is_required":true,"aliases":["GST Number","GST Identification Number"]},
+        {"field_key":"legal_business_name","field_label":"Legal Business Name","field_type":"text","is_sensitive":false,"is_masked":false,"is_required":false,"aliases":["Legal Name"]},
+        {"field_key":"trade_name","field_label":"Trade Name","field_type":"text","is_sensitive":false,"is_masked":false,"is_required":false,"aliases":["Business Name"]},
+        {"field_key":"business_type","field_label":"Business Type","field_type":"text","is_sensitive":false,"is_masked":false,"is_required":false,"aliases":["Constitution of Business"]},
+        {"field_key":"registration_date","field_label":"Registration Date","field_type":"date","is_sensitive":false,"is_masked":false,"is_required":false,"aliases":["Date of Registration"]},
+        {"field_key":"principal_address","field_label":"Principal Place of Business","field_type":"address","is_sensitive":true,"is_masked":false,"is_required":false,"aliases":["Registered Address"]},
+        {"field_key":"state","field_label":"State","field_type":"text","is_sensitive":false,"is_masked":false,"is_required":false,"aliases":["Jurisdiction"]}
+      ]
+    },
+    {
+      "type_key": "business_registration",
+      "document_type": "Company Registration Certificate",
+      "category": "business",
+      "description": "Certificate of Incorporation issued by Ministry of Corporate Affairs (MCA)",
+      "fields": [
+        {"field_key":"company_name","field_label":"Company Name","field_type":"text","is_sensitive":false,"is_masked":false,"is_required":true,"aliases":["Corporate Name","Entity Name"]},
+        {"field_key":"cin","field_label":"CIN","field_type":"id_number","is_sensitive":true,"is_masked":false,"is_required":false,"aliases":["Corporate Identification Number"]},
+        {"field_key":"registration_number","field_label":"Registration Number","field_type":"id_number","is_sensitive":true,"is_masked":false,"is_required":false,"aliases":["Company Number"]},
+        {"field_key":"date_of_incorporation","field_label":"Date of Incorporation","field_type":"date","is_sensitive":false,"is_masked":false,"is_required":false,"aliases":["Incorporation Date"]},
+        {"field_key":"registered_address","field_label":"Registered Address","field_type":"address","is_sensitive":true,"is_masked":false,"is_required":false,"aliases":["Registered Office"]},
+        {"field_key":"company_type","field_label":"Company Type","field_type":"text","is_sensitive":false,"is_masked":false,"is_required":false,"aliases":["Legal Structure"]},
+        {"field_key":"authorized_capital","field_label":"Authorized Capital","field_type":"currency","is_sensitive":false,"is_masked":false,"is_required":false,"aliases":["Authorized Share Capital"]},
+        {"field_key":"paid_up_capital","field_label":"Paid Up Capital","field_type":"currency","is_sensitive":false,"is_masked":false,"is_required":false,"aliases":["Paid Capital"]}
+      ]
+    },
+    {
+      "type_key": "quotation",
+      "document_type": "Quotation",
+      "category": "business",
+      "description": "Sales quotation or commercial estimate provided to customer",
+      "fields": [
+        {"field_key":"quotation_number","field_label":"Quotation Number","field_type":"text","is_sensitive":false,"is_masked":false,"is_required":true,"aliases":["Quote No","Estimate No"]},
+        {"field_key":"quotation_date","field_label":"Quotation Date","field_type":"date","is_sensitive":false,"is_masked":false,"is_required":false,"aliases":["Date"]},
+        {"field_key":"vendor_name","field_label":"Vendor Name","field_type":"text","is_sensitive":false,"is_masked":false,"is_required":false,"aliases":["Supplier"]},
+        {"field_key":"client_name","field_label":"Client Name","field_type":"text","is_sensitive":false,"is_masked":false,"is_required":false,"aliases":["Customer Name"]},
+        {"field_key":"valid_until","field_label":"Valid Until","field_type":"date","is_sensitive":false,"is_masked":false,"is_required":false,"aliases":["Validity"]},
+        {"field_key":"total_amount","field_label":"Total Amount","field_type":"currency","is_sensitive":true,"is_masked":false,"is_required":true,"aliases":["Quote Total"]}
+      ]
+    },
+    {
+      "type_key": "delivery_challan",
+      "document_type": "Delivery Challan",
+      "category": "business",
+      "description": "Shipping manifest or goods dispatch note",
+      "fields": [
+        {"field_key":"challan_number","field_label":"Challan Number","field_type":"text","is_sensitive":false,"is_masked":false,"is_required":true,"aliases":["Challan No","Dispatch No"]},
+        {"field_key":"challan_date","field_label":"Challan Date","field_type":"date","is_sensitive":false,"is_masked":false,"is_required":false,"aliases":["Date"]},
+        {"field_key":"consignor_name","field_label":"Consignor Name","field_type":"text","is_sensitive":false,"is_masked":false,"is_required":false,"aliases":["Sender"]},
+        {"field_key":"consignee_name","field_label":"Consignee Name","field_type":"text","is_sensitive":false,"is_masked":false,"is_required":false,"aliases":["Recipient"]},
+        {"field_key":"vehicle_number","field_label":"Vehicle Number","field_type":"text","is_sensitive":false,"is_masked":false,"is_required":false,"aliases":["Transport No"]},
+        {"field_key":"delivery_address","field_label":"Delivery Address","field_type":"address","is_sensitive":true,"is_masked":false,"is_required":false,"aliases":["Destination"]}
+      ]
+    },
+    {
+      "type_key": "debit_note",
+      "document_type": "Debit Note",
+      "category": "business",
+      "description": "Formal debit notification sent to vendor or customer",
+      "fields": [
+        {"field_key":"debit_note_number","field_label":"Debit Note Number","field_type":"text","is_sensitive":false,"is_masked":false,"is_required":true,"aliases":["DN No"]},
+        {"field_key":"debit_note_date","field_label":"Debit Note Date","field_type":"date","is_sensitive":false,"is_masked":false,"is_required":false,"aliases":["Date"]},
+        {"field_key":"original_invoice_number","field_label":"Original Invoice Number","field_type":"text","is_sensitive":false,"is_masked":false,"is_required":false,"aliases":["Invoice Ref"]},
+        {"field_key":"amount","field_label":"Amount","field_type":"currency","is_sensitive":true,"is_masked":false,"is_required":true,"aliases":["Debit Amount"]},
+        {"field_key":"reason","field_label":"Reason for Debit","field_type":"text","is_sensitive":false,"is_masked":false,"is_required":false,"aliases":["Remarks"]}
+      ]
+    },
+    {
+      "type_key": "credit_note",
+      "document_type": "Credit Note",
+      "category": "business",
+      "description": "Commercial credit memorandum issued to customer",
+      "fields": [
+        {"field_key":"credit_note_number","field_label":"Credit Note Number","field_type":"text","is_sensitive":false,"is_masked":false,"is_required":true,"aliases":["CN No"]},
+        {"field_key":"credit_note_date","field_label":"Credit Note Date","field_type":"date","is_sensitive":false,"is_masked":false,"is_required":false,"aliases":["Date"]},
+        {"field_key":"original_invoice_number","field_label":"Original Invoice Number","field_type":"text","is_sensitive":false,"is_masked":false,"is_required":false,"aliases":["Invoice Ref"]},
+        {"field_key":"amount","field_label":"Amount","field_type":"currency","is_sensitive":true,"is_masked":false,"is_required":true,"aliases":["Credit Amount"]},
+        {"field_key":"reason","field_label":"Reason for Credit","field_type":"text","is_sensitive":false,"is_masked":false,"is_required":false,"aliases":["Remarks"]}
+      ]
+    },
+    {
+      "type_key": "work_order",
+      "document_type": "Work Order",
+      "category": "business",
+      "description": "Authorization document to perform specific service or job",
+      "fields": [
+        {"field_key":"work_order_number","field_label":"Work Order Number","field_type":"text","is_sensitive":false,"is_masked":false,"is_required":true,"aliases":["WO No","Job Order No"]},
+        {"field_key":"contractor_name","field_label":"Contractor Name","field_type":"text","is_sensitive":false,"is_masked":false,"is_required":false,"aliases":["Vendor"]},
+        {"field_key":"issue_date","field_label":"Issue Date","field_type":"date","is_sensitive":false,"is_masked":false,"is_required":false,"aliases":["Date"]},
+        {"field_key":"completion_date","field_label":"Target Completion Date","field_type":"date","is_sensitive":false,"is_masked":false,"is_required":false,"aliases":["Due Date"]},
+        {"field_key":"order_value","field_label":"Order Value","field_type":"currency","is_sensitive":true,"is_masked":false,"is_required":false,"aliases":["Total Amount"]}
+      ]
+    },
+    {
+      "type_key": "work_completion_certificate",
+      "document_type": "Work Completion Certificate",
+      "category": "infrastructure_construction",
+      "description": "Certificate confirming project work completion according to specifications",
+      "fields": [
+        {"field_key":"project_name","field_label":"Project Name","field_type":"text","is_sensitive":false,"is_masked":false,"is_required":true,"aliases":["Work Name"]},
+        {"field_key":"contractor_name","field_label":"Contractor Name","field_type":"text","is_sensitive":false,"is_masked":false,"is_required":false,"aliases":["Executing Agency"]},
+        {"field_key":"completion_date","field_label":"Completion Date","field_type":"date","is_sensitive":false,"is_masked":false,"is_required":true,"aliases":["Handover Date"]},
+        {"field_key":"certified_value","field_label":"Certified Value","field_type":"currency","is_sensitive":true,"is_masked":false,"is_required":false,"aliases":["Final Amount"]},
+        {"field_key":"certifying_engineer","field_label":"Certifying Engineer","field_type":"text","is_sensitive":false,"is_masked":false,"is_required":false,"aliases":["Project Head"]}
+      ]
+    },
+    {
+      "type_key": "bill_of_quantities",
+      "document_type": "Bill of Quantities (BOQ)",
+      "category": "infrastructure_construction",
+      "description": "Itemized bill of materials, parts, and labor for construction project",
+      "fields": [
+        {"field_key":"boq_number","field_label":"BOQ Number","field_type":"text","is_sensitive":false,"is_masked":false,"is_required":true,"aliases":["Schedule No"]},
+        {"field_key":"project_name","field_label":"Project Name","field_type":"text","is_sensitive":false,"is_masked":false,"is_required":true,"aliases":["Tender Name"]},
+        {"field_key":"total_estimated_cost","field_label":"Total Estimated Cost","field_type":"currency","is_sensitive":true,"is_masked":false,"is_required":true,"aliases":["Estimate"]},
+        {"field_key":"prepared_by","field_label":"Prepared By","field_type":"text","is_sensitive":false,"is_masked":false,"is_required":false,"aliases":["Quantity Surveyor"]}
+      ]
+    },
+    {
+      "type_key": "detailed_project_report",
+      "document_type": "Detailed Project Report (DPR)",
+      "category": "infrastructure_construction",
+      "description": "Comprehensive engineering, technical, and financial feasibility study",
+      "fields": [
+        {"field_key":"project_title","field_label":"Project Title","field_type":"text","is_sensitive":false,"is_masked":false,"is_required":true,"aliases":["DPR Title"]},
+        {"field_key":"sponsoring_agency","field_label":"Sponsoring Agency","field_type":"text","is_sensitive":false,"is_masked":false,"is_required":false,"aliases":["Client"]},
+        {"field_key":"estimated_budget","field_label":"Estimated Budget","field_type":"currency","is_sensitive":true,"is_masked":false,"is_required":false,"aliases":["Project Cost"]},
+        {"field_key":"project_duration","field_label":"Project Duration (Months)","field_type":"number","is_sensitive":false,"is_masked":false,"is_required":false,"aliases":["Timeline"]}
+      ]
+    },
+    {
+      "type_key": "site_inspection_report",
+      "document_type": "Site Inspection Report",
+      "category": "infrastructure_construction",
+      "description": "Technical site quality and progress inspection report",
+      "fields": [
+        {"field_key":"site_location","field_label":"Site Location","field_type":"address","is_sensitive":true,"is_masked":false,"is_required":true,"aliases":["Site Address"]},
+        {"field_key":"inspection_date","field_label":"Inspection Date","field_type":"date","is_sensitive":false,"is_masked":false,"is_required":true,"aliases":["Visit Date"]},
+        {"field_key":"inspector_name","field_label":"Inspector Name","field_type":"text","is_sensitive":false,"is_masked":false,"is_required":false,"aliases":["Auditor"]},
+        {"field_key":"compliance_status","field_label":"Compliance Status","field_type":"text","is_sensitive":false,"is_masked":false,"is_required":false,"aliases":["Status"]}
+      ]
+    },
+    {
+      "type_key": "building_plan",
+      "document_type": "Building Plan",
+      "category": "infrastructure_construction",
+      "description": "Sanctioned architectural building or site layout plan",
+      "fields": [
+        {"field_key":"approval_number","field_label":"Approval Number","field_type":"id_number","is_sensitive":true,"is_masked":false,"is_required":true,"aliases":["Sanction No","Permit No"]},
+        {"field_key":"owner_name","field_label":"Owner Name","field_type":"text","is_sensitive":false,"is_masked":false,"is_required":false,"aliases":["Applicant"]},
+        {"field_key":"sanctioning_authority","field_label":"Sanctioning Authority","field_type":"text","is_sensitive":false,"is_masked":false,"is_required":false,"aliases":["Municipal Corp"]},
+        {"field_key":"plot_area","field_label":"Plot Area (Sq Ft)","field_type":"number","is_sensitive":false,"is_masked":false,"is_required":false,"aliases":["Built-up Area"]}
+      ]
+    },
+    {
+      "type_key": "contractor_agreement",
+      "document_type": "Contractor Agreement",
+      "category": "infrastructure_construction",
+      "description": "Construction contract between employer and contractor",
+      "fields": [
+        {"field_key":"contractor_name","field_label":"Contractor Name","field_type":"text","is_sensitive":false,"is_masked":false,"is_required":true,"aliases":["Builder"]},
+        {"field_key":"contract_value","field_label":"Contract Value","field_type":"currency","is_sensitive":true,"is_masked":false,"is_required":true,"aliases":["Tender Value"]},
+        {"field_key":"start_date","field_label":"Start Date","field_type":"date","is_sensitive":false,"is_masked":false,"is_required":false,"aliases":["Commencement"]},
+        {"field_key":"target_completion_date","field_label":"Target Completion Date","field_type":"date","is_sensitive":false,"is_masked":false,"is_required":false,"aliases":["Handover Date"]}
+      ]
+    },
+    {
+      "type_key": "material_purchase_document",
+      "document_type": "Material Purchase Document",
+      "category": "infrastructure_construction",
+      "description": "Bulk materials requisition and procurement verification receipt",
+      "fields": [
+        {"field_key":"material_name","field_label":"Material Name","field_type":"text","is_sensitive":false,"is_masked":false,"is_required":true,"aliases":["Item Description"]},
+        {"field_key":"quantity","field_label":"Quantity","field_type":"number","is_sensitive":false,"is_masked":false,"is_required":true,"aliases":["Qty"]},
+        {"field_key":"supplier_name","field_label":"Supplier Name","field_type":"text","is_sensitive":false,"is_masked":false,"is_required":false,"aliases":["Vendor"]},
+        {"field_key":"total_amount","field_label":"Total Amount","field_type":"currency","is_sensitive":true,"is_masked":false,"is_required":false,"aliases":["Invoice Amount"]}
+      ]
+    },
+    {
+      "type_key": "insurance_policy",
+      "document_type": "Insurance Policy",
+      "category": "insurance",
+      "description": "General or life insurance policy schedule",
+      "fields": [
+        {"field_key":"policy_number","field_label":"Policy Number","field_type":"id_number","is_sensitive":true,"is_masked":false,"is_required":true,"aliases":["Policy No"]},
+        {"field_key":"policy_holder_name","field_label":"Policy Holder Name","field_type":"text","is_sensitive":false,"is_masked":false,"is_required":true,"aliases":["Insured Name"]},
+        {"field_key":"insurance_company","field_label":"Insurance Company","field_type":"text","is_sensitive":false,"is_masked":false,"is_required":false,"aliases":["Insurer"]},
+        {"field_key":"policy_type","field_label":"Policy Type","field_type":"text","is_sensitive":false,"is_masked":false,"is_required":false,"aliases":["Plan Type"]},
+        {"field_key":"sum_insured","field_label":"Sum Insured","field_type":"currency","is_sensitive":true,"is_masked":false,"is_required":false,"aliases":["Coverage Amount"]},
+        {"field_key":"premium_amount","field_label":"Premium Amount","field_type":"currency","is_sensitive":true,"is_masked":false,"is_required":false,"aliases":["Premium"]},
+        {"field_key":"policy_start_date","field_label":"Policy Start Date","field_type":"date","is_sensitive":false,"is_masked":false,"is_required":false,"aliases":["Commencement Date"]},
+        {"field_key":"policy_end_date","field_label":"Policy End Date","field_type":"date","is_sensitive":false,"is_masked":false,"is_required":false,"aliases":["Expiry Date"]},
+        {"field_key":"nominee_name","field_label":"Nominee Name","field_type":"text","is_sensitive":true,"is_masked":false,"is_required":false,"aliases":["Beneficiary Name"]}
+      ]
+    },
+    {
+      "type_key": "health_insurance_card",
+      "document_type": "Health Insurance Card",
+      "category": "insurance",
+      "description": "Health insurance / mediclaim TPA cashless membership card",
+      "fields": [
+        {"field_key":"cardholder_name","field_label":"Cardholder Name","field_type":"text","is_sensitive":false,"is_masked":false,"is_required":true,"aliases":["Member Name"]},
+        {"field_key":"member_id","field_label":"Member ID","field_type":"id_number","is_sensitive":true,"is_masked":false,"is_required":true,"aliases":["UHID","TPA ID"]},
+        {"field_key":"policy_number","field_label":"Policy Number","field_type":"id_number","is_sensitive":true,"is_masked":false,"is_required":false,"aliases":["Policy No"]},
+        {"field_key":"insurance_provider","field_label":"Insurance Provider","field_type":"text","is_sensitive":false,"is_masked":false,"is_required":false,"aliases":["TPA Name","Insurer"]},
+        {"field_key":"valid_till","field_label":"Valid Till","field_type":"date","is_sensitive":false,"is_masked":false,"is_required":false,"aliases":["Expiry Date"]}
+      ]
+    },
+    {
+      "type_key": "insurance_claim_form",
+      "document_type": "Insurance Claim Form",
+      "category": "insurance",
+      "description": "Reimbursement or cashless insurance claim application",
+      "fields": [
+        {"field_key":"claimant_name","field_label":"Claimant Name","field_type":"text","is_sensitive":false,"is_masked":false,"is_required":true,"aliases":["Applicant Name"]},
+        {"field_key":"claim_number","field_label":"Claim Number","field_type":"id_number","is_sensitive":true,"is_masked":false,"is_required":false,"aliases":["Claim ID"]},
+        {"field_key":"policy_number","field_label":"Policy Number","field_type":"id_number","is_sensitive":true,"is_masked":false,"is_required":true,"aliases":["Policy No"]},
+        {"field_key":"claim_amount","field_label":"Claim Amount","field_type":"currency","is_sensitive":true,"is_masked":false,"is_required":true,"aliases":["Claimed Value"]},
+        {"field_key":"hospital_name","field_label":"Hospital / Garage Name","field_type":"text","is_sensitive":false,"is_masked":false,"is_required":false,"aliases":["Service Provider"]}
+      ]
+    },
+    {
+      "type_key": "insurance_certificate",
+      "document_type": "Insurance Certificate",
+      "category": "insurance",
+      "description": "Certificate of insurance coverage verification",
+      "fields": [
+        {"field_key":"certificate_number","field_label":"Certificate Number","field_type":"id_number","is_sensitive":true,"is_masked":false,"is_required":true,"aliases":["Cert No"]},
+        {"field_key":"insured_party","field_label":"Insured Party","field_type":"text","is_sensitive":false,"is_masked":false,"is_required":true,"aliases":["Policyholder"]},
+        {"field_key":"insurer_name","field_label":"Insurer Name","field_type":"text","is_sensitive":false,"is_masked":false,"is_required":false,"aliases":["Company"]},
+        {"field_key":"effective_date","field_label":"Effective Date","field_type":"date","is_sensitive":false,"is_masked":false,"is_required":false,"aliases":["Valid From"]},
+        {"field_key":"expiry_date","field_label":"Expiry Date","field_type":"date","is_sensitive":false,"is_masked":false,"is_required":false,"aliases":["Valid To"]}
+      ]
+    },
+    {
+      "type_key": "education_certificate",
+      "document_type": "Education Certificate",
+      "category": "education",
+      "description": "Academic school, college or university completion certificate",
+      "fields": [
+        {"field_key":"student_name","field_label":"Student Name","field_type":"text","is_sensitive":false,"is_masked":false,"is_required":true,"aliases":["Candidate Name"]},
+        {"field_key":"father_name","field_label":"Father Name","field_type":"text","is_sensitive":false,"is_masked":false,"is_required":false,"aliases":["Parent Name"]},
+        {"field_key":"institution_name","field_label":"Institution Name","field_type":"text","is_sensitive":false,"is_masked":false,"is_required":false,"aliases":["School","University","College"]},
+        {"field_key":"roll_number","field_label":"Roll Number","field_type":"id_number","is_sensitive":true,"is_masked":false,"is_required":false,"aliases":["Registration Number","Enrollment No"]},
+        {"field_key":"course_name","field_label":"Course Name","field_type":"text","is_sensitive":false,"is_masked":false,"is_required":false,"aliases":["Qualification","Degree"]},
+        {"field_key":"passing_year","field_label":"Passing Year","field_type":"number","is_sensitive":false,"is_masked":false,"is_required":false,"aliases":["Year of Passing"]},
+        {"field_key":"marks_obtained","field_label":"Marks Obtained","field_type":"number","is_sensitive":false,"is_masked":false,"is_required":false,"aliases":["Score"]},
+        {"field_key":"grade","field_label":"Grade","field_type":"text","is_sensitive":false,"is_masked":false,"is_required":false,"aliases":["CGPA","Percentage"]}
+      ]
+    },
+    {
+      "type_key": "marksheet",
+      "document_type": "Marksheet",
+      "category": "education",
+      "description": "Academic semester or annual statement of marks",
+      "fields": [
+        {"field_key":"student_name","field_label":"Student Name","field_type":"text","is_sensitive":false,"is_masked":false,"is_required":true,"aliases":["Candidate Name"]},
+        {"field_key":"roll_number","field_label":"Roll Number","field_type":"id_number","is_sensitive":true,"is_masked":false,"is_required":true,"aliases":["Seat No","Enrollment No"]},
+        {"field_key":"examination_name","field_label":"Examination Name","field_type":"text","is_sensitive":false,"is_masked":false,"is_required":true,"aliases":["Semester","Board Exam"]},
+        {"field_key":"institution_name","field_label":"Board / University Name","field_type":"text","is_sensitive":false,"is_masked":false,"is_required":false,"aliases":["University"]},
+        {"field_key":"total_marks","field_label":"Total Marks","field_type":"number","is_sensitive":false,"is_masked":false,"is_required":false,"aliases":["Maximum Marks"]},
+        {"field_key":"percentage","field_label":"Percentage / CGPA","field_type":"text","is_sensitive":false,"is_masked":false,"is_required":false,"aliases":["Result","CGPA"]}
+      ]
+    },
+    {
+      "type_key": "degree_certificate",
+      "document_type": "Degree Certificate",
+      "category": "education",
+      "description": "Graduation or postgraduate degree conferral diploma",
+      "fields": [
+        {"field_key":"graduate_name","field_label":"Graduate Name","field_type":"text","is_sensitive":false,"is_masked":false,"is_required":true,"aliases":["Student Name"]},
+        {"field_key":"degree_title","field_label":"Degree Title","field_type":"text","is_sensitive":false,"is_masked":false,"is_required":true,"aliases":["Bachelor Of","Master Of"]},
+        {"field_key":"university_name","field_label":"University Name","field_type":"text","is_sensitive":false,"is_masked":false,"is_required":true,"aliases":["Institution"]},
+        {"field_key":"conferral_date","field_label":"Date of Conferral","field_type":"date","is_sensitive":false,"is_masked":false,"is_required":false,"aliases":["Convocation Date"]},
+        {"field_key":"registration_number","field_label":"Registration Number","field_type":"id_number","is_sensitive":true,"is_masked":false,"is_required":false,"aliases":["Degree No"]}
+      ]
+    },
+    {
+      "type_key": "transfer_certificate",
+      "document_type": "Transfer Certificate",
+      "category": "education",
+      "description": "School or college leaving / transfer certificate (TC)",
+      "fields": [
+        {"field_key":"student_name","field_label":"Student Name","field_type":"text","is_sensitive":false,"is_masked":false,"is_required":true,"aliases":["Pupil Name"]},
+        {"field_key":"tc_number","field_label":"TC Number","field_type":"id_number","is_sensitive":true,"is_masked":false,"is_required":true,"aliases":["Certificate No"]},
+        {"field_key":"institution_name","field_label":"School / College Name","field_type":"text","is_sensitive":false,"is_masked":false,"is_required":true,"aliases":["Last Attended"]},
+        {"field_key":"admission_number","field_label":"Admission Number","field_type":"id_number","is_sensitive":true,"is_masked":false,"is_required":false,"aliases":["Enrollment No"]},
+        {"field_key":"leaving_date","field_label":"Date of Leaving","field_type":"date","is_sensitive":false,"is_masked":false,"is_required":false,"aliases":["Date of Issue"]}
+      ]
+    }
+  ]
+}

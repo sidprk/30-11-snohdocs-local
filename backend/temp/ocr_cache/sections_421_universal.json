@@ -1,0 +1,109 @@
+[
+  {
+    "id": "sec-1",
+    "title": "Infotrade",
+    "page": 1,
+    "startPage": 1,
+    "endPage": 1,
+    "pages": [
+      1
+    ],
+    "pageCount": 1,
+    "level": 1,
+    "source": "ocr"
+  },
+  {
+    "id": "sec-2",
+    "title": "Infotrade’",
+    "page": 2,
+    "startPage": 2,
+    "endPage": 2,
+    "pages": [
+      2
+    ],
+    "pageCount": 1,
+    "level": 1,
+    "source": "ocr"
+  },
+  {
+    "id": "sec-3",
+    "title": "Infotrade®",
+    "page": 3,
+    "startPage": 3,
+    "endPage": 3,
+    "pages": [
+      3
+    ],
+    "pageCount": 1,
+    "level": 1,
+    "source": "ocr"
+  },
+  {
+    "id": "sec-4",
+    "title": "Infotrade’",
+    "page": 4,
+    "startPage": 4,
+    "endPage": 4,
+    "pages": [
+      4
+    ],
+    "pageCount": 1,
+    "level": 1,
+    "source": "ocr"
+  },
+  {
+    "id": "sec-5",
+    "title": "Infotrade’",
+    "page": 5,
+    "startPage": 5,
+    "endPage": 6,
+    "pages": [
+      5,
+      6
+    ],
+    "pageCount": 2,
+    "level": 1,
+    "source": "ocr"
+  },
+  {
+    "id": "sec-6",
+    "title": "Infotrade’",
+    "page": 7,
+    "startPage": 7,
+    "endPage": 7,
+    "pages": [
+      7
+    ],
+    "pageCount": 1,
+    "level": 1,
+    "source": "ocr"
+  },
+  {
+    "id": "sec-7",
+    "title": "Infotrade’",
+    "page": 8,
+    "startPage": 8,
+    "endPage": 8,
+    "pages": [
+      8
+    ],
+    "pageCount": 1,
+    "level": 1,
+    "source": "ocr"
+  },
+  {
+    "id": "sec-8",
+    "title": "Infotrade’",
+    "page": 9,
+    "startPage": 9,
+    "endPage": 11,
+    "pages": [
+      9,
+      10,
+      11
+    ],
+    "pageCount": 3,
+    "level": 1,
+    "source": "ocr"
+  }
+]

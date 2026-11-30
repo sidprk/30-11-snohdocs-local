@@ -1,0 +1,54 @@
+[
+  {
+    "id": "sec-1",
+    "title": "Cover & Title Page",
+    "page": 1,
+    "startPage": 1,
+    "endPage": 7,
+    "pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "pageCount": 7,
+    "level": 1,
+    "source": "synthetic"
+  },
+  {
+    "id": "sec-2",
+    "title": "a)Entitlement:",
+    "page": 8,
+    "startPage": 8,
+    "endPage": 28,
+    "pages": [
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28
+    ],
+    "pageCount": 21,
+    "level": 1,
+    "source": "vector_text"
+  }
+]

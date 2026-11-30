@@ -1,0 +1,27 @@
+2026-01-10 02:57:41-0800: sUsingService=true
+2026-01-10 02:57:41-0800: sUpdateSilently=false
+2026-01-10 02:57:41-0800: gUseSecureOutputPath=true
+2026-01-10 02:57:41-0800: useService=false
+2026-01-10 02:57:41-0800: gIsElevated=true
+2026-01-10 02:57:41-0800: Writing status to file: applying
+2026-01-10 02:57:41-0800: PATCH DIRECTORY C:\Users\docs4\Desktop\9_1_2026\SnohDocs\Snohbrick\backend\lo-profile\updates\0
+2026-01-10 02:57:41-0800: INSTALLATION DIRECTORY C:\Program Files\LibreOffice
+2026-01-10 02:57:41-0800: WORKING DIRECTORY C:\Program Files\LibreOffice
+2026-01-10 02:57:41-0800: Going to update via this updater instance.
+2026-01-10 02:57:41-0800: NS_main: callback app file open attempt 1 failed. File: C:\Program Files\LibreOffice\program\soffice.exe. Last error: 32
+2026-01-10 02:57:41-0800: NS_main: callback app file open attempt 2 failed. File: C:\Program Files\LibreOffice\program\soffice.exe. Last error: 32
+2026-01-10 02:57:41-0800: NS_main: callback app file open attempt 3 failed. File: C:\Program Files\LibreOffice\program\soffice.exe. Last error: 32
+2026-01-10 02:57:41-0800: NS_main: callback app file open attempt 4 failed. File: C:\Program Files\LibreOffice\program\soffice.exe. Last error: 32
+2026-01-10 02:57:41-0800: NS_main: callback app file open attempt 5 failed. File: C:\Program Files\LibreOffice\program\soffice.exe. Last error: 32
+2026-01-10 02:57:41-0800: NS_main: callback app file open attempt 6 failed. File: C:\Program Files\LibreOffice\program\soffice.exe. Last error: 32
+2026-01-10 02:57:41-0800: NS_main: callback app file open attempt 7 failed. File: C:\Program Files\LibreOffice\program\soffice.exe. Last error: 32
+2026-01-10 02:57:42-0800: NS_main: callback app file open attempt 8 failed. File: C:\Program Files\LibreOffice\program\soffice.exe. Last error: 32
+2026-01-10 02:57:42-0800: NS_main: callback app file open attempt 9 failed. File: C:\Program Files\LibreOffice\program\soffice.exe. Last error: 32
+2026-01-10 02:57:42-0800: NS_main: callback app file open attempt 10 failed. File: C:\Program Files\LibreOffice\program\soffice.exe. Last error: 32
+2026-01-10 02:57:42-0800: NS_main: callback app file in use, continuing without exclusive access for executable file: C:\Program Files\LibreOffice\program\soffice.exe
+2026-01-10 02:57:42-0800: failed: 6
+2026-01-10 02:57:42-0800: Writing status to file: failed: 6
+
+2026-01-10 02:57:42-0800: calling QuitProgressUI
+2026-01-10 02:57:42-0800: Running LaunchCallbackAndPostProcessApps
+2026-01-10 02:57:42-0800: Not launching Windows post update process because !gSucceeded

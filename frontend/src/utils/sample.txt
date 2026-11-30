@@ -1,0 +1,526 @@
+<div style={styles.pageHeader}>
+             
+              <div
+                style={{ display: "flex", alignItems: "center", gap: "12px" }}
+              >
+                {/* left / right history arrows */}
+                <button
+                  style={{
+                    ...styles.backButton,
+                    opacity: historyIndex <= 0 ? 0.4 : 1,
+                    cursor: historyIndex <= 0 ? "not-allowed" : "pointer",
+                  }}
+                  onClick={handleHistoryBack}
+                  disabled={historyIndex <= 0}
+                  aria-disabled={historyIndex <= 0}
+                  title="Back"
+                >
+                  <FiChevronLeft size={18} />
+                </button>
+
+                <button
+                  style={{
+                    ...styles.backButton,
+                    opacity: historyIndex >= history.length - 1 ? 0.4 : 1,
+                    cursor:
+                      historyIndex >= history.length - 1
+                        ? "not-allowed"
+                        : "pointer",
+                  }}
+                  onClick={handleHistoryForward}
+                  disabled={historyIndex >= history.length - 1}
+                  aria-disabled={historyIndex >= history.length - 1}
+                  title="Forward"
+                >
+                  <FiChevronRight size={18} />
+                </button>
+
+                {/* breadcrumb bar */}
+                <div
+                  style={{ display: "flex", alignItems: "center", gap: "8px" }}
+                >
+                  <h1 style={styles.pageTitle}>
+                    <span style={{ cursor: "pointer" }} onClick={goHome}>
+                      My Folders
+                    </span>
+                    {folderPath.map((f, idx) => (
+                      <span key={f.id}>
+                        {" "}
+                        ›{" "}
+                        <span
+                          style={{
+                            cursor: "pointer",
+                            textDecoration: "underline",
+                          }}
+                          onClick={() => handleBreadcrumbClick(idx)}
+                        >
+                          {f.name}
+                        </span>
+                      </span>
+                    ))}
+
+                    {/* file name when preview open */}
+                    {previewingFile && (
+                      <span>
+                        {" "}
+                        ›{" "}
+                        <span style={{ fontWeight: 600 }}>
+                          {previewingFile.filename}
+                        </span>
+                      </span>
+                    )}
+                  </h1>
+                </div>
+              </div>
+
+              <div style={styles.viewControls}>
+                {/* group by */}
+                <div
+                  ref={groupByMenuRef}
+                  style={{
+                    position: "relative",
+                    display: "flex",
+                    alignItems: "center",
+                    gap: "8px",
+                  }}
+                >
+                  {/* 🏷️ Selected Type Heading */}
+                  {/* <span style={{ fontWeight: "500", color: "#2a66d4" }}>
+                    {selectedGroupLabel}
+                  </span> */}
+
+                  {/* 🧭 Filter Icon */}
+                  <button
+                    onClick={() => setShowGroupByMenu((prev) => !prev)}
+                    style={{
+                      background: "none",
+                      border: "1px solid #EAEAEA",
+                      borderRadius: "6px",
+                      padding: "6px 10px",
+                      cursor: "pointer",
+                      display: "flex",
+                      alignItems: "center",
+                      gap: "5px",
+                    }}
+                  >
+                    <FiFilter size={16} color="#555" />
+                    <span style={{ fontSize: "14px", color: "#333" }}>
+                      Group By
+                    </span>
+                  </button>
+
+                  {/* 📋 Popup Menu */}
+                  {showGroupByMenu && (
+                    <div
+                      style={{
+                        position: "absolute",
+                        top: "120%",
+                        left: 0,
+                        background: "#fff",
+                        border: "1px solid #EAEAEA",
+                        borderRadius: "8px",
+                        boxShadow: "0 4px 8px rgba(0,0,0,0.1)",
+                        zIndex: 999,
+                        width: "180px",
+                        padding: "4px 0",
+                      }}
+                    >
+                      {fileTypes.map((type, index) => (
+                        <div
+                          key={index}
+                          style={{
+                            padding: "8px 12px",
+
+                            cursor: "pointer",
+                            fontSize: "14px",
+                            color: groupByType === type ? "#2a66d4" : "#333",
+                            backgroundColor:
+                              groupByType === type
+                                ? "rgba(42, 102, 212, 0.1)"
+                                : "transparent",
+                            transition: "all 0.2s ease",
+                          }}
+                          onMouseEnter={(e) => {
+                            if (groupByType !== type) {
+                              e.currentTarget.style.backgroundColor = "#f3f6ff"; // ✅ light hover background
+                              e.currentTarget.style.color = "#2a66d4";
+                            }
+                          }}
+                          onMouseLeave={(e) => {
+                            if (groupByType !== type) {
+                              e.currentTarget.style.backgroundColor =
+                                "transparent";
+                              e.currentTarget.style.color = "#333";
+                            }
+                          }}
+                          onClick={() => {
+                            setGroupByType(type);
+                            setSelectedGroupLabel(
+                              type.charAt(0).toUpperCase() + type.slice(1)
+                            );
+                            setShowGroupByMenu(false);
+                          }}
+                        >
+                          {type.charAt(0).toUpperCase() + type.slice(1)}
+                        </div>
+                      ))}
+
+                      {/* 🧹 Clear Option */}
+                      <div
+                        style={{
+                          padding: "8px 12px",
+                          cursor: "pointer",
+                          fontSize: "14px",
+                          color: "#e53935",
+                          borderTop: "1px solid #eee",
+                        }}
+                        onMouseEnter={(e) => {
+                          e.currentTarget.style.backgroundColor = "#fdecea"; // 🔴 soft red background on hover
+                        }}
+                        onMouseLeave={(e) => {
+                          e.currentTarget.style.backgroundColor = "transparent"; // 🔁 back to normal
+                        }}
+                        onClick={() => {
+                          setGroupByType("");
+                          setSelectedGroupLabel("All");
+                          setShowGroupByMenu(false);
+                        }}
+                      >
+                        Clear
+                      </div>
+                    </div>
+                  )}
+                </div>
+
+                {/* 📂 Create Folder button */}
+                <button
+                  style={styles.controlButton}
+                  onClick={() => setShowCreateFolder(true)}
+                >
+                  <FiFolderPlus style={styles.controlIcon} />
+                  Create Folder
+                </button>
+                {/* <button style={styles.controlButton}>
+                                    <FiMenu style={styles.controlIcon} /> View
+                                </button> */}
+                <div style={{ position: "relative" }}>
+                  <button
+                    style={styles.controlButton}
+                    onClick={() => setShowViewOptions(!showViewOptions)}
+                  >
+                    <FiMenu style={styles.controlIcon} /> View
+                  </button>
+                  {showViewOptions && (
+                    <div style={styles.dropdownMenu} ref={viewDropdownRef}>
+                      <div
+                        style={styles.dropdownItem}
+                        onClick={() => {
+                          setViewMode("compact");
+                          setShowViewOptions(false);
+                        }}
+                      >
+                        <img
+                          src="https://cdn-icons-png.flaticon.com/512/1828/1828941.png"
+                          alt="Grid"
+                          style={{
+                            width: "16px",
+                            height: "16px",
+                            marginRight: "8px",
+                            verticalAlign: "middle",
+                          }}
+                        />
+                        Grid
+                      </div>
+                      <div
+                        style={styles.dropdownItem}
+                        onClick={() => {
+                          setViewMode("list");
+                          setShowViewOptions(false);
+                        }}
+                      >
+                        <img
+                          src="https://cdn-icons-png.flaticon.com/512/1828/1828859.png"
+                          alt="List"
+                          style={{
+                            width: "16px",
+                            height: "16px",
+                            marginRight: "8px",
+                            verticalAlign: "middle",
+                          }}
+                        />
+                        List
+                      </div>
+                    </div>
+                  )}
+                </div>
+                {/* <button style={styles.controlButton}>
+                                    <GoSortDesc style={styles.controlIcon} /> Sort
+                                </button>
+                                <button style={styles.controlButton}>
+                                    <FiFilter style={styles.controlIcon} /> Filter
+                                </button> */}
+              </div>
+            </div>
+
+
+
+
+
+
+
+
+ <div style={styles.viewControls}>
+        <div>
+          <input type="placeholder" />
+        </div>
+
+        <div>
+          {/* Group by */}
+          <div
+            ref={groupByMenuRef}
+            style={{
+              position: "relative",
+              display: "flex",
+              alignItems: "center",
+              gap: "8px",
+            }}
+          >
+            <button
+              onClick={() => setShowGroupByMenu((prev) => !prev)}
+              style={{
+                background: "none",
+                border: "1px solid #EAEAEA",
+                borderRadius: "6px",
+                padding: "6px 10px",
+                cursor: "pointer",
+                display: "flex",
+                alignItems: "center",
+                gap: "5px",
+              }}
+            >
+              <FiFilter size={16} color="#555" />
+              <span style={{ fontSize: "14px", color: "#333" }}>Group By</span>
+            </button>
+
+            {showGroupByMenu && (
+              <div
+                style={{
+                  position: "absolute",
+                  top: "120%",
+                  left: 0,
+                  background: "#fff",
+                  border: "1px solid #EAEAEA",
+                  borderRadius: "8px",
+                  boxShadow: "0 4px 8px rgba(0,0,0,0.1)",
+                  zIndex: 999,
+                  width: "180px",
+                  padding: "4px 0",
+                }}
+              >
+                {/* {groupOptions.map((opt) => (
+  <div
+    key={opt.key}
+    style={{
+      padding: "8px 12px",
+      cursor: "pointer",
+      fontSize: "14px",
+      color: groupByType === opt.key ? "#2a66d4" : "#333",
+      backgroundColor:
+        groupByType === opt.key ? "rgba(42,102,212,0.1)" : "transparent",
+      transition: "all 0.2s ease",
+    }}
+    onMouseEnter={(e) => {
+      if (groupByType !== opt.key) {
+        e.currentTarget.style.backgroundColor = "#f3f6ff";
+        e.currentTarget.style.color = "#2a66d4";
+      }
+    }}
+    onMouseLeave={(e) => {
+      if (groupByType !== opt.key) {
+        e.currentTarget.style.backgroundColor = "transparent";
+        e.currentTarget.style.color = "#333";
+      }
+    }}
+    onClick={() => {
+      if (opt.key === "clear") {
+        setGroupByType("");
+        setSelectedGroupLabel("All");
+      } else {
+        setGroupByType(opt.key);
+        setSelectedGroupLabel(opt.label);
+      }
+      setShowGroupByMenu(false);
+    }}
+  >
+    {opt.label}
+  </div>
+))} */}
+
+                {groupOptions.map((opt) => (
+                  <div
+                    key={opt.key}
+                    onClick={() => {
+                      setGroupByType(opt.key);
+                      setSelectedGroupLabel(opt.label);
+                    }}
+                    onMouseEnter={(e) => {
+                      if (groupByType !== opt.key) {
+                        e.currentTarget.style.backgroundColor = "#f3f6ff";
+                        e.currentTarget.style.color = "#2a66d4";
+                      }
+                    }}
+                    onMouseLeave={(e) => {
+                      if (groupByType !== opt.key) {
+                        e.currentTarget.style.backgroundColor = "transparent";
+                        e.currentTarget.style.color = "#333";
+                      }
+                    }}
+                    style={{
+                      padding: "8px 12px",
+                      cursor: "pointer",
+                      fontSize: "14px",
+                      color: groupByType === opt.key ? "#2a66d4" : "#333",
+                      backgroundColor:
+                        groupByType === opt.key
+                          ? "rgba(42,102,212,0.1)"
+                          : "transparent",
+                      fontWeight: groupByType === opt.key ? "600" : "400",
+                    }}
+                  >
+                    {opt.label}
+                  </div>
+                ))}
+
+                {/* Sub-options: Ascending / Descending */}
+                {groupByType && (
+                  <>
+                    <div
+                      style={{
+                        borderTop: "1px solid #eee",
+                        margin: "4px 0",
+                      }}
+                    ></div>
+                    {["ascending", "descending"].map((order) => (
+                      <div
+                        key={order}
+                        onClick={() => {
+                          setSortOrder(order);
+                          setShowGroupByMenu(false);
+                        }}
+                        style={{
+                          padding: "8px 12px",
+                          cursor: "pointer",
+                          fontSize: "14px",
+                          color: sortOrder === order ? "#2a66d4" : "#333",
+                          backgroundColor:
+                            sortOrder === order
+                              ? "rgba(42,102,212,0.1)"
+                              : "transparent",
+                        }}
+                      >
+                        {order.charAt(0).toUpperCase() + order.slice(1)}
+                      </div>
+                    ))}
+                  </>
+                )}
+
+                {/* Clear All */}
+                <div
+                  style={{
+                    borderTop: "1px solid #eee",
+                    margin: "4px 0",
+                  }}
+                ></div>
+                <div
+                  onMouseEnter={(e) => {
+                    e.currentTarget.style.backgroundColor = "#fdecea";
+                  }}
+                  onMouseLeave={(e) => {
+                    e.currentTarget.style.backgroundColor = "transparent";
+                  }}
+                  onClick={() => {
+                    setGroupByType("");
+                    setSortOrder("ascending");
+                    setShowGroupByMenu(false);
+                  }}
+                  style={{
+                    padding: "8px 12px",
+                    cursor: "pointer",
+                    color: "#e53935",
+                    fontSize: "14px",
+                  }}
+                >
+                  Clear All
+                </div>
+
+                {/*              
+              <div
+                style={{
+                  padding: "8px 12px",
+                  cursor: "pointer",
+                  fontSize: "14px",
+                  color: "#e53935",
+                  borderTop: "1px solid #eee",
+                }}
+                onMouseEnter={(e) => {
+                  e.currentTarget.style.backgroundColor = "#fdecea";
+                }}
+                onMouseLeave={(e) => {
+                  e.currentTarget.style.backgroundColor = "transparent";
+                }}
+                onClick={() => {
+                  setGroupByType("");
+                  setSelectedGroupLabel("All");
+                  setShowGroupByMenu(false);
+                }}
+              >
+                Clear
+              </div> */}
+              </div>
+            )}
+          </div>
+
+          {/* Create folder */}
+          <button
+            style={styles.controlButton}
+            onClick={() => setShowCreateFolder(true)}
+          >
+            <FiFolderPlus style={styles.controlIcon} />
+            Create Folder
+          </button>
+
+          {/* View toggle */}
+          <div style={{ position: "relative" }}>
+            <button
+              style={styles.controlButton}
+              onClick={() => setShowViewOptions(!showViewOptions)}
+            >
+              <FiMenu style={styles.controlIcon} /> View
+            </button>
+            {showViewOptions && (
+              <div style={styles.dropdownMenu} ref={viewDropdownRef}>
+                <div
+                  style={styles.dropdownItem}
+                  onClick={() => {
+                    setViewMode("compact");
+                    setShowViewOptions(false);
+                  }}
+                >
+                  <LuLayoutGrid />
+                  Grid
+                </div>
+                <div
+                  style={styles.dropdownItem}
+                  onClick={() => {
+                    setViewMode("list");
+                    setShowViewOptions(false);
+                  }}
+                >
+                  <IoIosList />
+                  List
+                </div>
+              </div>
+            )}
+          </div>
+        </div>
+      </div>

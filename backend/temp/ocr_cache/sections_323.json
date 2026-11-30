@@ -1,0 +1,28 @@
+[
+  {
+    "id": "sec-1",
+    "title": "DMS TESTING TEXT FILE",
+    "page": 1,
+    "startPage": 1,
+    "endPage": 1,
+    "pages": [
+      1
+    ],
+    "pageCount": 1,
+    "level": 1,
+    "source": "ocr"
+  },
+  {
+    "id": "sec-2",
+    "title": "10. Permanently delete the document.",
+    "page": 2,
+    "startPage": 2,
+    "endPage": 2,
+    "pages": [
+      2
+    ],
+    "pageCount": 1,
+    "level": 1,
+    "source": "ocr"
+  }
+]

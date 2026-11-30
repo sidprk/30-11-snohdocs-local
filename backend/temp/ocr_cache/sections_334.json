@@ -1,0 +1,80 @@
+[
+  {
+    "id": "sec-1",
+    "title": "CUSTOMER SATISFACTION REPORT",
+    "page": 1,
+    "startPage": 1,
+    "endPage": 1,
+    "pages": [
+      1
+    ],
+    "pageCount": 1,
+    "level": 1,
+    "source": "docx_heading"
+  },
+  {
+    "id": "sec-2",
+    "title": "Survey Methodology",
+    "page": 2,
+    "startPage": 2,
+    "endPage": 2,
+    "pages": [
+      2
+    ],
+    "pageCount": 1,
+    "level": 2,
+    "source": "docx_heading"
+  },
+  {
+    "id": "sec-3",
+    "title": "CSAT / NPS Scores",
+    "page": 3,
+    "startPage": 3,
+    "endPage": 3,
+    "pages": [
+      3
+    ],
+    "pageCount": 1,
+    "level": 2,
+    "source": "docx_heading"
+  },
+  {
+    "id": "sec-4",
+    "title": "Trend Analysis",
+    "page": 4,
+    "startPage": 4,
+    "endPage": 4,
+    "pages": [
+      4
+    ],
+    "pageCount": 1,
+    "level": 2,
+    "source": "docx_heading"
+  },
+  {
+    "id": "sec-5",
+    "title": "Key Drivers",
+    "page": 5,
+    "startPage": 5,
+    "endPage": 5,
+    "pages": [
+      5
+    ],
+    "pageCount": 1,
+    "level": 2,
+    "source": "docx_heading"
+  },
+  {
+    "id": "sec-6",
+    "title": "Recommendations",
+    "page": 6,
+    "startPage": 6,
+    "endPage": 6,
+    "pages": [
+      6
+    ],
+    "pageCount": 1,
+    "level": 2,
+    "source": "docx_heading"
+  }
+]

@@ -1,0 +1,1 @@
+[{"id":"ocr_pii_1_0_j7y3k","pageNumber":1,"category":"email","label":"EMAIL","displayName":"Email Address","badgeColor":"bg-blue-50 text-blue-700 border-blue-200","rawText":"billing@example.test","maskedText":"bi••••@example.test","normX":0.087,"normY":0.1343,"normW":0.1274,"normH":0.0131}]
